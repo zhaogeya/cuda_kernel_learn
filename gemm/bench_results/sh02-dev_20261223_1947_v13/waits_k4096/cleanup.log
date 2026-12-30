@@ -1,0 +1,5 @@
+NAME                      UID                                    NODE                  IMAGE                                                                                                                     RESTARTS
+p6-waits-1223-2010-87da   76cc0a75-2fb6-4781-a090-b7b42d32db50   host-10-119-128-177   registry.cn-sh-02.sensecore.cn/ccr-axion/sglang@sha256:d01ecaa3bfe2fc2f329b42818731cb1a8787a433aa987cba662fc770a3f49127   0
+pod "p6-waits-1223-2010-87da" deleted from internal namespace
+POD_ABSENT
+  nvidia.com/gpu           0             0

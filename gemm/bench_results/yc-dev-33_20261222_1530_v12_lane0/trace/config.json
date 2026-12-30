@@ -1,0 +1,13 @@
+{
+  "kernel_sha256": "7660195ffa8ac1c9ae56e9cf30b6cc36b0445be87bf804357bf6723546e5d70e",
+  "benchmark_sha256": "c9449dcd0fe517e5b44e89e1f8f02e58b1158177498460674ab6e3e89ffff557",
+  "m": 4096,
+  "n": 4096,
+  "k": [
+    64,
+    4096
+  ],
+  "cta": 0,
+  "runs": 1,
+  "capacity_per_warp": 1364
+}

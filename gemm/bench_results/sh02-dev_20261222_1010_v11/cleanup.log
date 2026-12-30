@@ -1,0 +1,4 @@
+NAME                        UID                                    NODE                IMAGE                                                                                                                                            RESTARTS
+gemm-v11-1222-f528a0-1010   275e53d4-93d8-4c7d-8660-80e59fbc182f   host-10-12-11-187   registry.cn-sh-02.sensecore.cn/ccr-ams-public/crafted/sensetime/sglang@sha256:e2c2a65466fa68a5557a2dc915d90c376cd657d4ef885c7c9b92d7767e9b8065   0
+pod "gemm-v11-1222-f528a0-1010" deleted from internal namespace
+  nvidia.com/gpu           0             0

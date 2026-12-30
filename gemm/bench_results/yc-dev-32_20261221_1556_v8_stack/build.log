@@ -1,0 +1,81 @@
+gemm/bench_results/yc-dev-32_20261221_1556_v8_stack/before.cu.txt: OK
+gemm/gemm_v8.cu: OK
+gemm/bench_gemm.cu: OK
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+name, uuid, driver_version, memory.used [MiB], utilization.gpu [%]
+NVIDIA B300 SXM6 AC, GPU-ddb71d8f-d8b0-7949-85f5-7936d584f7aa, 580.95.05, 0 MiB, 0 %
+BUILD v8 before
+before.cu(216): warning #177-D: variable "cta_work" was declared but never referenced
+          const uint32_t cta_work = total_work / CtaNum;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+before.cu(243): warning #177-D: variable "a_tilesize" was declared but never referenced
+          constexpr uint32_t a_tilesize = kBlockK * kBlockM * sizeof(__half);
+                             ^
+
+before.cu(244): warning #177-D: variable "b_tilesize" was declared but never referenced
+          constexpr uint32_t b_tilesize = kBlockK * kBlockN * sizeof(__half);
+                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN41_GLOBAL__N__f7f274eb_9_before_cu_8c93cde87gemm_v8EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN41_GLOBAL__N__f7f274eb_9_before_cu_8c93cde87gemm_v8EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    16 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 146 registers, used 2 barriers, 16 bytes cumulative stack size, 1024 bytes smem
+ptxas info    : Compile time = 81.410 ms
+3088 before.sass
+        /*0070*/                   STL.64 [R1+0x8], RZ ;                                                      /* 0x000008ff01007387 */
+        /*0090*/                   STL.64 [R1], R4 ;                                                          /* 0x0000000401007387 */
+        /*0ff0*/                   LDL R27, [R25] ;                                                           /* 0x00000000191b7983 */
+        /*1240*/                   LDL R27, [R25] ;                                                           /* 0x00000000191b7983 */
+        /*1600*/                   LDL R32, [R27] ;                                                           /* 0x000000001b207983 */
+        /*1620*/                   LDL R32, [R27] ;                                                           /* 0x000000001b207983 */
+        /*1cc0*/                   LDL R28, [R25] ;                                                           /* 0x00000000191c7983 */
+        /*1d20*/                   STL [R25], R28 ;                                                           /* 0x0000001c19007387 */
+        /*1d30*/                   STL [R27], R32 ;                                                           /* 0x000000201b007387 */
+        /*1d80*/                   LDL R27, [R22] ;                                                           /* 0x00000000161b7983 */
+        /*20e0*/                   LDL R28, [R22] ;                                                           /* 0x00000000161c7983 */
+        /*2330*/                   LDL R27, [R25+0x8] ;                                                       /* 0x00000800191b7983 */
+        /*2350*/                   LDL R27, [R25+0x8] ;                                                       /* 0x00000800191b7983 */
+        /*29b0*/                   LDL R26, [R22] ;                                                           /* 0x00000000161a7983 */
+        /*2ab0*/                   STL [R22], R29 ;                                                           /* 0x0000001d16007387 */
+        /*2ac0*/                   STL [R25+0x8], R26 ;                                                       /* 0x0000081a19007387 */
+        /*2bf0*/                   LDL R11, [R14] ;                                                           /* 0x000000000e0b7983 */
+        /*2fd0*/                   LDL R9, [R14] ;                                                            /* 0x000000000e097983 */
+        /*32d0*/                   LDL R15, [R9] ;                                                            /* 0x00000000090f7983 */
+        /*32f0*/                   LDL R15, [R9] ;                                                            /* 0x00000000090f7983 */
+        /*39f0*/                   LDL R2, [R14] ;                                                            /* 0x000000000e027983 */
+        /*3af0*/                   STL [R14], R7 ;                                                            /* 0x000000070e007387 */
+        /*3b00*/                   STL [R9], R2 ;                                                             /* 0x0000000209007387 */
+BUILD v8 after
+gemm/gemm_v8.cu(216): warning #177-D: variable "cta_work" was declared but never referenced
+          const uint32_t cta_work = total_work / CtaNum;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+gemm/gemm_v8.cu(243): warning #177-D: variable "a_tilesize" was declared but never referenced
+          constexpr uint32_t a_tilesize = kBlockK * kBlockM * sizeof(__half);
+                             ^
+
+gemm/gemm_v8.cu(244): warning #177-D: variable "b_tilesize" was declared but never referenced
+          constexpr uint32_t b_tilesize = kBlockK * kBlockN * sizeof(__half);
+                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__2d989c42_10_gemm_v8_cu_8c93cde87gemm_v8EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__2d989c42_10_gemm_v8_cu_8c93cde87gemm_v8EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 148 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 78.650 ms
+3024 after.sass
+BUILD CUTLASS 4.8.0
+SMOKE_AFTER
+GPU NVIDIA B300 SXM6 AC, SM 10.3, CUTLASS 4.8.0
+RESULT 25.686399937 11.993919611 0

@@ -1,0 +1,5 @@
+NAME                              UID                                    NODE                IMAGE                                                                                                                   RESTARTS
+gemm-v8-bench-32-1221-1a093e-hn   c6e3a01e-dc2f-4f98-a104-fd6025a3686b   host-10-119-80-32   registry.cn-yc-01.sensecore.cn/ccr-axion/vllm@sha256:f1f3324657b6383a90024f1b125d558bedd2267c39b36e31227fafe15345bf96   0
+pod "gemm-v8-bench-32-1221-1a093e-hn" deleted from internal namespace
+No resources found in internal namespace.
+  nvidia.com/gpu           0            0

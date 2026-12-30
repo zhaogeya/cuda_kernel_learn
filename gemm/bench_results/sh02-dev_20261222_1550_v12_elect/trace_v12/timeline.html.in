@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEMM v12（elect.sync） · Warp 时间轴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:#142e42;font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1520px;margin:auto;padding:24px 3%}h1{font-size:25px;margin:0}
+header,nav,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}small,p{color:#52697b;font-size:13px}
+section{background:white;border:1px solid #dce5eb;padding:16px;border-radius:12px;margin:16px 0}
+button,select{cursor:pointer;font:inherit;border:1px solid #ccd9e3;background:white;color:inherit;border-radius:6px;padding:4px 10px}
+button:hover{background:#e7f2ff}input{flex:1;accent-color:#205fb8;min-width:100px}
+.legend{margin-top:14px;color:#536677;font-size:12px;gap:8px 16px}
+i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+canvas{width:100%;height:372px;display:block;cursor:crosshair;touch-action:none}
+#event{background:#eef4fa;border-radius:6px;padding:9px 12px;min-height:42px;overflow-wrap:anywhere}
+code{font-size:13px}#table{max-height:340px;overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font:12px/2 ui-monospace,monospace}
+th,td{padding:2px 9px;border-bottom:1px solid #e8edf2}th{position:sticky;top:0;background:#eef4f8}
+th:nth-child(2),td:nth-child(2){text-align:left}tbody tr{cursor:pointer}tbody tr:hover,tr.active{background:#e7f1fd}
+</style>
+<main>
+<header><h1>GEMM v12（elect.sync） · Warp 时间轴</h1><b id="title"></b></header>
+<small>同一次调用，同一 CTA。所有轨道共用 clock64 周期轴，原点为最早记录的起点 __ORIGIN__。空白是未覆盖区间。</small>
+<section>
+<nav><button id="reset">全程</button><button id="plus">放大 ＋</button><button id="minus">缩小 −</button>
+<select id="task" aria-label="定位输出块"></select><input id="pan" aria-label="移动窗口" type="range" min="0" value="0"><code id="range"></code></nav>
+<div class="legend" id="legend"></div>
+<canvas id="chart"></canvas><div id="event">悬停查看区间，单击锁定，双击事件放大。滚轮缩放，拖动平移。</div>
+<p>每段表示 W0–3 的 lane 0 或 W4–5 的选举线程 在两次读钟之间经过的周期。发射区间不表示异步硬件的执行时长。同步指令可能延后阻塞，灰色区间仅供定位。</p>
+</section>
+<section>
+<nav><b>逐事件记录</b><select id="warp" aria-label="按 Warp 筛选"><option value="-1">六个 Warp</option></select><select id="kind" aria-label="按事件筛选"><option value="">全部事件</option></select><small id="count"></small></nav>
+<p>表格按起点排序，列出与当前窗口相交的事件。点击某行查看该事件前后的六条轨道。S 和 T 分别表示 SMEM、TMEM 槽。</p>
+<div id="table"><table><thead><tr><th>Warp</th><th>事件</th><th>Task</th><th>K tile</th><th>S</th><th>T</th><th>Phase</th><th>起点</th><th>终点</th><th>周期</th></tr></thead><tbody id="body"></tbody></table></div>
+</section>
+</main>
+<script>
+const rows=__EVENTS__;
+const $=id=>document.getElementById(id), chart=$("chart"), ctx=chart.getContext("2d");
+const order=[4,5,0,1,2,3], lanes=order.map(w=>rows.filter(e=>e.warp===w));
+const fmt=n=>Math.round(n).toLocaleString("en-US"), show=n=>n<0?"—":n;
+const max=rows.reduce((t,e)=>Math.max(t,e.end_cycle),1), left=112, topY=36, dy=53;
+let lo=0, span=max, width=0, mouse=null, selected=null, drag=null, moved=false;
+const colors={"等待":"#f5b952","TMA":"#007e77","MMA":"#2959ad","提交":"#5578bc","TMEM":"#6952b9","转换写入":"#9042a3","输出":"#b33f78","同步与启动":"#738293"};
+function category(name){
+ if(name.startsWith("wait_"))return "等待";
+ if(name==="issue_tma"||name==="prefetch")return "TMA";
+ if(name==="issue_mma")return "MMA";
+ if(name.startsWith("commit_"))return "提交";
+ if(name==="load_tmem"||name==="release_tmem")return "TMEM";
+ if(name==="convert_smem")return "转换写入";
+ if(name==="issue_store")return "输出";
+ return "同步与启动";
+}
+const first=rows[0];
+$("title").textContent=first.m+" × "+first.n+" × "+first.k+"　 CTA "+first.cta+"　 SM "+first.sm+"　 第 "+first.run+" 轮";
+$("legend").innerHTML=Object.entries(colors).map(([k,c])=>'<span><i style="background:'+c+'"></i>'+k+'</span>').join("");
+rows.sort((a,b)=>a.start_cycle-b.start_cycle||a.warp-b.warp);
+const tasks=[...new Set(rows.map(e=>e.task).filter(t=>t>=0))].sort((a,b)=>a-b);
+$("task").add(new Option("定位到输出块",""));
+for(const t of tasks)$("task").add(new Option("Task "+t,t));
+for(const w of order)$("warp").add(new Option("W"+w,w));
+for(const k of new Set(rows.map(e=>e.event)))$("kind").add(new Option(k,k));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function visible(e){return e.end_cycle>=lo&&e.start_cycle<=lo+span}
+function x(t){return left+(t-lo)*width/span}
+function draw(){
+ const d=window.devicePixelRatio||1, w=chart.clientWidth;
+ width=Math.max(1,w-left-12);
+ chart.width=w*d;chart.height=372*d;ctx.scale(d,d);
+ ctx.font="12px monospace";ctx.textBaseline="middle";
+ const ticks=Math.max(1,Math.floor(width/115));
+ for(let i=0;i<=ticks;i++){
+  let t=lo+i*span/ticks;
+  ctx.fillStyle="#5c7182";ctx.textAlign=i==ticks?"right":i?"center":"left";ctx.fillText(fmt(t),x(t),18);
+  ctx.fillStyle="#e4eaf0";ctx.fillRect(x(t),topY,1,6*dy);
+ }
+ ctx.textAlign="left";ctx.fillStyle="#52687c";ctx.fillText("cycles",0,18);
+ lanes.forEach((events,i)=>{
+  const y=topY+i*dy;
+  ctx.font="600 12px sans-serif";ctx.fillStyle="#163448";
+  ctx.fillText("W"+order[i]+"  "+["TMA","MMA","Epilogue","Epilogue","Epilogue","Epilogue"][i],0,y+dy/2);
+  ctx.fillStyle="#e6edf1";ctx.fillRect(0,y,w,1);
+  ctx.font="11px monospace";
+  for(const e of events){
+   if(!visible(e))continue;
+   const a=Math.max(left,x(e.start_cycle)),b=Math.min(left+width,x(e.end_cycle));
+   const cat=category(e.event);
+   ctx.fillStyle=colors[cat];ctx.fillRect(a,y+7,Math.max(.65,b-a),dy-14);
+   const label=e.event+(e.k_tile>=0?" k"+e.k_tile:"");
+   if(b-a>ctx.measureText(label).width+9){
+    ctx.fillStyle=cat==="等待"?"#412d09":"white";ctx.fillText(label,a+5,y+dy/2);
+   }
+   if(e===selected){ctx.strokeStyle="#101b2a";ctx.strokeRect(a,y+6,Math.max(1,b-a),dy-12)}
+  }
+ });
+ if(mouse!==null){
+  ctx.fillStyle="#122e47";ctx.fillRect(mouse,topY,1,dy*6);
+ }
+}
+function describe(e){
+ if(!e)return;
+ $("event").textContent="W"+e.warp+" · "+e.event+"　["+fmt(e.start_cycle)+", "+fmt(e.end_cycle)+")　"+fmt(e.cycles)+" cycles　Task "+show(e.task)+"　K tile "+show(e.k_tile)+"　S "+show(e.smem_stage)+"　T "+show(e.tmem_stage)+"　phase "+show(e.phase);
+}
+function list(){
+ const w=+$("warp").value,k=$("kind").value;
+ const shown=rows.filter(e=>visible(e)&&(w<0||e.warp===w)&&(!k||e.event===k));
+ $("count").textContent=shown.length+" / "+rows.length+" 个事件";
+ $("body").replaceChildren();
+ const fragment=document.createDocumentFragment();
+ for(const e of shown){
+  const tr=document.createElement("tr");
+  if(e===selected)tr.className="active";
+  for(const value of [e.warp,e.event,show(e.task),show(e.k_tile),show(e.smem_stage),show(e.tmem_stage),show(e.phase),e.start_cycle,e.end_cycle,e.cycles]){
+   const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
+  }
+  tr.onclick=()=>focusRange(e.start_cycle,e.end_cycle,e);fragment.appendChild(tr);
+ }
+ $("body").appendChild(fragment);
+}
+let timer;
+function view(start,size){
+ span=clamp(Math.round(size),Math.min(10,max),max);lo=clamp(Math.round(start),0,max-span);
+ $("pan").max=max-span;$("pan").value=lo;$("pan").disabled=span===max;
+ $("range").textContent=fmt(lo)+" – "+fmt(lo+span);draw();
+ clearTimeout(timer);timer=setTimeout(list,110);
+}
+function focusRange(a,b,e){
+ selected=e;describe(e);
+ const pad=Math.max(30,Math.round((b-a)*.18));view(a-pad,b-a+2*pad);
+}
+function zoom(scale,f=.5){const s=clamp(span*scale,Math.min(10,max),max);view(lo+(span-s)*f,s)}
+function pos(ev){return clamp(ev.clientX-chart.getBoundingClientRect().left,left,left+width)}
+function hit(ev){
+ const i=Math.floor((ev.clientY-chart.getBoundingClientRect().top-topY)/dy);
+ const t=lo+(pos(ev)-left)*span/width;
+ return lanes[i]?.find(e=>e.start_cycle<=t&&t<e.end_cycle);
+}
+chart.onwheel=ev=>{ev.preventDefault();zoom(ev.deltaY>0?1.4:1/1.4,(pos(ev)-left)/width)};
+chart.onpointerdown=ev=>{drag={x:pos(ev),lo};moved=false;chart.setPointerCapture(ev.pointerId)};
+chart.onpointermove=ev=>{
+ mouse=pos(ev);
+ if(drag&&Math.abs(mouse-drag.x)>2)moved=true;
+ if(drag&&moved){view(drag.lo-(mouse-drag.x)*span/width,span);return}
+ if(!selected)describe(hit(ev));draw();
+};
+chart.onpointerup=ev=>{drag=null;if(!moved){selected=hit(ev)||null;describe(selected);draw();list()}};
+chart.onpointercancel=()=>{drag=null};chart.onpointerleave=()=>{mouse=null;draw()};
+chart.ondblclick=ev=>{const e=hit(ev);if(e)focusRange(e.start_cycle,e.end_cycle,e)};
+$("plus").onclick=()=>zoom(.5);$("minus").onclick=()=>zoom(2);
+$("reset").onclick=()=>{selected=null;$("task").value="";$("event").textContent="单击事件查看细节";view(0,max)};
+$("pan").oninput=()=>view(+$("pan").value,span);
+$("task").onchange=()=>{
+ if($("task").value===""){view(0,max);return}
+ const a=rows.filter(e=>e.task===+$("task").value);
+ focusRange(a[0].start_cycle,Math.max(...a.map(e=>e.end_cycle)),a[0]);
+};
+$("warp").onchange=$("kind").onchange=list;
+window.onresize=draw;view(0,max);
+</script>
+</html>

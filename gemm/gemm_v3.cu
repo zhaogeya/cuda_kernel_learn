@@ -1,0 +1,207 @@
+#include <cuda_runtime.h>
+#include <cuda_fp16.h>
+#include <cstdint>
+#include <cstddef>
+
+
+// M 256, N 256, K 128
+namespace{
+    // constexpr uint32_t MmaK = 128;
+
+    constexpr uint32_t kBlockM = 128;
+    constexpr uint32_t kBlockN = 128;
+    constexpr uint32_t kBlockK = 64;
+
+    constexpr uint32_t WarpSize = 32;
+
+    constexpr uint32_t kMmaK = 16;
+    constexpr uint32_t kTmemColumn = 128;
+
+    constexpr uint32_t kInstructionDesc = (1u << 4) | ((kBlockN >> 3) << 17) | ((kBlockM >> 4) << 24);
+
+    //128B swizzle
+    __device__ __forceinline__ uint32_t swizzled_offload(const uint32_t row, uint32_t k){
+        return (k ^ ((row & 7) << 3)) + row * kBlockK;
+    }
+
+
+    __device__ __forceinline__ uint64_t make_desc(const __half* start){
+        constexpr uint64_t LBO = 1;
+        constexpr uint64_t SBO = 1024;
+        constexpr uint64_t SwizzleMode = 2;
+        constexpr uint64_t kVersion = 1;
+
+        const auto addr = static_cast<uint32_t>(__cvta_generic_to_shared(start));
+
+        return ((addr & 0x3ffff) >> 4) | (LBO << 16) | ((SBO >> 4) << 32) | (kVersion << 46) | (SwizzleMode << 61); 
+    }
+
+    __device__ __forceinline__ void mma_fp16(const uint32_t addr,const uint64_t a_desc, const uint64_t b_desc, bool accumulate){
+        asm volatile(
+            "{.reg .pred use_acc;\n\t"
+            "setp.ne.u32 use_acc, %4, 0;\n\t"
+            "tcgen05.mma.cta_group::1.kind::f16 [%0], %1, %2, %3, {%5, %5, %5, %5}, use_acc; }"
+            :: "r"(addr), "l"(a_desc), "l"(b_desc), "r"(kInstructionDesc),
+            "r"(static_cast<uint32_t>(accumulate)), "r"(0u)
+            : "memory"
+        );
+    }
+
+
+    __device__ __forceinline__ void load_tmem(const uint32_t warp_tmem, uint32_t (&row)[kBlockN]){
+        asm volatile(
+            "tcgen05.ld.sync.aligned.32x32b.x128.b32"
+            "{%0, %1, %2, %3, %4, %5, %6, %7,"
+            "%8, %9, %10, %11, %12, %13, %14, %15,"
+            "%16, %17, %18, %19, %20, %21, %22, %23,"
+            "%24, %25, %26, %27, %28, %29, %30, %31,"
+            "%32, %33, %34, %35, %36, %37, %38, %39,"
+            "%40, %41, %42, %43, %44, %45, %46, %47,"
+            "%48, %49, %50, %51, %52, %53, %54, %55,"
+            "%56, %57, %58, %59, %60, %61, %62, %63,"
+            "%64, %65, %66, %67, %68, %69, %70, %71,"
+            "%72, %73, %74, %75, %76, %77, %78, %79,"
+            "%80, %81, %82, %83, %84, %85, %86, %87,"
+            "%88, %89, %90, %91, %92, %93, %94, %95,"
+            "%96, %97, %98, %99, %100, %101, %102, %103,"
+            "%104, %105, %106, %107, %108, %109, %110, %111,"
+            "%112, %113, %114, %115, %116, %117, %118, %119,"
+            "%120, %121, %122, %123, %124, %125, %126, %127}, [%128];\n\t"
+            "tcgen05.wait::ld.sync.aligned;"
+            : "=r"(row[0]), "=r"(row[1]), "=r"(row[2]), "=r"(row[3]), "=r"(row[4]), "=r"(row[5]), "=r"(row[6]), "=r"(row[7]),
+            "=r"(row[8]), "=r"(row[9]), "=r"(row[10]), "=r"(row[11]), "=r"(row[12]), "=r"(row[13]), "=r"(row[14]), "=r"(row[15]),
+            "=r"(row[16]), "=r"(row[17]), "=r"(row[18]), "=r"(row[19]), "=r"(row[20]), "=r"(row[21]), "=r"(row[22]), "=r"(row[23]),
+            "=r"(row[24]), "=r"(row[25]), "=r"(row[26]), "=r"(row[27]), "=r"(row[28]), "=r"(row[29]), "=r"(row[30]), "=r"(row[31]),
+            "=r"(row[32]), "=r"(row[33]), "=r"(row[34]), "=r"(row[35]), "=r"(row[36]), "=r"(row[37]), "=r"(row[38]), "=r"(row[39]),
+            "=r"(row[40]), "=r"(row[41]), "=r"(row[42]), "=r"(row[43]), "=r"(row[44]), "=r"(row[45]), "=r"(row[46]), "=r"(row[47]),
+            "=r"(row[48]), "=r"(row[49]), "=r"(row[50]), "=r"(row[51]), "=r"(row[52]), "=r"(row[53]), "=r"(row[54]), "=r"(row[55]),
+            "=r"(row[56]), "=r"(row[57]), "=r"(row[58]), "=r"(row[59]), "=r"(row[60]), "=r"(row[61]), "=r"(row[62]), "=r"(row[63]),
+            "=r"(row[64]), "=r"(row[65]), "=r"(row[66]), "=r"(row[67]), "=r"(row[68]), "=r"(row[69]), "=r"(row[70]), "=r"(row[71]),
+            "=r"(row[72]), "=r"(row[73]), "=r"(row[74]), "=r"(row[75]), "=r"(row[76]), "=r"(row[77]), "=r"(row[78]), "=r"(row[79]),
+            "=r"(row[80]), "=r"(row[81]), "=r"(row[82]), "=r"(row[83]), "=r"(row[84]), "=r"(row[85]), "=r"(row[86]), "=r"(row[87]),
+            "=r"(row[88]), "=r"(row[89]), "=r"(row[90]), "=r"(row[91]), "=r"(row[92]), "=r"(row[93]), "=r"(row[94]), "=r"(row[95]),
+            "=r"(row[96]), "=r"(row[97]), "=r"(row[98]), "=r"(row[99]), "=r"(row[100]), "=r"(row[101]), "=r"(row[102]), "=r"(row[103]),
+            "=r"(row[104]), "=r"(row[105]), "=r"(row[106]), "=r"(row[107]), "=r"(row[108]), "=r"(row[109]), "=r"(row[110]), "=r"(row[111]),
+            "=r"(row[112]), "=r"(row[113]), "=r"(row[114]), "=r"(row[115]), "=r"(row[116]), "=r"(row[117]), "=r"(row[118]), "=r"(row[119]),
+            "=r"(row[120]), "=r"(row[121]), "=r"(row[122]), "=r"(row[123]), "=r"(row[124]), "=r"(row[125]), "=r"(row[126]), "=r"(row[127])
+            : "r"(warp_tmem)
+            : "memory"
+        );
+    }
+
+
+    __global__ __launch_bounds__(kBlockM) void gemm_v3(const __half* a, const __half* b, __half* d, int n, int MmaK){
+        __shared__ __align__(1024) __half a_smem[kBlockM * kBlockK];
+        __shared__ __align__(1024) __half b_smem[kBlockN * kBlockK];
+
+        __shared__ __align__(8) uint64_t mma_bar;
+
+        uint32_t tid = threadIdx.x;
+        uint32_t warp = tid / WarpSize;
+        uint32_t lane = tid % WarpSize;
+        
+        uint32_t bidx = blockIdx.x;
+        uint32_t bidy = blockIdx.y;
+
+        __shared__ uint32_t tmem_addr;
+
+        const auto mma_barrier = static_cast<uint32_t>(__cvta_generic_to_shared(&mma_bar));
+
+        if(warp == 0){
+            uint32_t tmem_base = __cvta_generic_to_shared(&tmem_addr);
+            asm volatile(
+                "tcgen05.alloc.cta_group::1.sync.aligned.shared::cta.b32 [%0], %1;"
+                :: "r"(tmem_base), "n"(kTmemColumn) : "memory"
+            );
+        }
+
+        if(tid == 0){
+            asm volatile(
+                "mbarrier.init.shared::cta.b64  [%0], 1;"
+                :: "r"(mma_barrier) : "memory"
+            );
+        }
+
+        asm volatile(
+            "fence.proxy.async.shared::cta;\n\t"
+            "fence.mbarrier_init.release.cluster;"
+            ::: "memory"
+        );
+
+        __syncthreads();
+        const auto tmem = tmem_addr;
+        uint32_t m_start = bidx * kBlockM;
+        uint32_t n_start = bidy * kBlockN;
+
+        const __half* a_row = a + (m_start + tid) * MmaK;
+        const __half* b_row = b + (n_start + tid) * MmaK;
+
+
+        for(int loop = 0; loop < MmaK / kBlockK; loop++){
+            for(int k = 0; k < kBlockK; k++){
+                uint32_t dst = swizzled_offload(tid, k);
+                a_smem[dst] = a_row[k + loop * kBlockK];
+                b_smem[dst] = b_row[k + loop * kBlockK];
+            }
+        
+            asm volatile(
+                "fence.proxy.async.shared::cta;" ::: "memory"
+            );
+            __syncthreads();
+
+            if(tid == 0){
+                uint32_t loop_offset = loop * kBlockK;
+                #pragma unroll
+                for(int k = 0; k < kBlockK; k += kMmaK){
+                    mma_fp16(tmem, make_desc(a_smem + k), make_desc(b_smem + k), (loop_offset + k) != 0);
+                }
+
+                asm volatile(
+                    "tcgen05.commit.cta_group::1.mbarrier::arrive::one.shared::cluster.b64 [%0];"
+                    :: "r"(mma_barrier) : "memory"
+                );
+            }
+
+            asm volatile(
+                "{.reg .pred ready;\n\t"
+                "wait_mma:\n\t"
+                "mbarrier.try_wait.parity.shared::cta.b64 ready, [%0], %1;\n\t"
+                "@!ready bra wait_mma;\n\t"
+                "tcgen05.fence::after_thread_sync; }"
+                :: "r"(mma_barrier), "r"(static_cast<uint32_t>(loop % 2)) : "memory"
+            );
+
+        }
+
+        uint32_t d_row[kBlockN];
+
+        uint32_t warp_tmem = ((warp * WarpSize) << 16) + tmem;
+        load_tmem(warp_tmem, d_row);
+
+        __half* d_out = d + (m_start + tid) * n + n_start;
+        for(int col = 0; col < kBlockN; col++){
+            // d_out[k] = __float_to_half(d_row[])
+            d_out[col] = __float2half_rn(__uint_as_float(d_row[col])); 
+        }
+
+        __syncthreads();
+
+        if(warp == 0){
+            asm volatile(
+                "tcgen05.relinquish_alloc_permit.cta_group::1.sync.aligned; \n\t"
+                "tcgen05.dealloc.cta_group::1.sync.aligned.b32 %0, %1;"
+                :: "r"(tmem), "r"(kTmemColumn) : "memory"
+            );
+        }
+    }
+}
+
+cudaError_t launch_gemm_v3(const __half* a, const __half* b, __half* d, int m, int n, int k, cudaStream_t stream = nullptr){
+    if(m <= 0 || n <= 0 || k <= 0 || m % kBlockM != 0 || n % kBlockN != 0 || k % kBlockK != 0)
+        return cudaErrorInvalidValue;
+    
+    const dim3 grid(m / kBlockM, n / kBlockN);
+    gemm_v3<<<grid, kBlockM, 0, stream>>>(a, b, d, n, k);
+    return cudaGetLastError();
+}
+

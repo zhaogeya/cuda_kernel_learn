@@ -1,0 +1,2 @@
+NAME                        READY   STATUS    RESTARTS   AGE   IP              NODE                NOMINATED NODE   READINESS GATES
+gemm-v11-1222-f528a0-1010   1/1     Running   0          2s    172.20.42.100   host-10-12-11-187   <none>           <none>

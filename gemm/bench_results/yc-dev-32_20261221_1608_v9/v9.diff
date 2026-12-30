@@ -1,0 +1,229 @@
+--- gemm/gemm_v8.cu	2026-12-21 15:56:40
++++ gemm/gemm_v9.cu	2026-12-21 16:09:22
+@@ -101,11 +101,6 @@
+             "mbarrier.init.shared::cta.b64 [%0], 1;"
+             :: "r"(barrier) : "memory"
+         );
+-        // asm volatile(
+-        //     "fence.proxy.async.shared::cta;\n\t"
+-        //     "fence.mbarrier_init.release.cluster;"
+-        //     ::: "memory"
+-        // );
+     }
+ 
+     __device__ __forceinline__ void arrive_expect_tx(uint64_t& mbar, uint32_t datasize){
+@@ -190,7 +185,7 @@
+         );
+     }
+ 
+-    __global__ void gemm_v8(const __half* a, const __half* b, __half* d, uint32_t m, uint32_t n, uint32_t k, const __grid_constant__ CUtensorMap a_tmap, const __grid_constant__ CUtensorMap b_tmap, const __grid_constant__ CUtensorMap d_tmap){
++    __global__ void gemm_v9(const __half* a, const __half* b, __half* d, uint32_t m, uint32_t n, uint32_t k, const __grid_constant__ CUtensorMap a_tmap, const __grid_constant__ CUtensorMap b_tmap, const __grid_constant__ CUtensorMap d_tmap){
+         const uint32_t tid = threadIdx.x;
+         const uint32_t bidx = blockIdx.x;
+         const uint32_t warpgroup = tid / WarpGroup;
+@@ -209,120 +204,87 @@
+         __shared__ uint64_t __align__(8) tmem_empty_bar;
+         __shared__ uint64_t __align__(8) tmem_full_bar;
+ 
+-        //总工作量和每个cta的工作量
+-        const uint32_t m_work = m / kBlockM;
+         const uint32_t n_work = n / kBlockN;
+-        const uint32_t total_work = m_work * n_work;
+-        const uint32_t cta_work = total_work / CtaNum;
++        const uint32_t total_work = (m / kBlockM) * n_work;
++        const uint32_t tile_num = k / kBlockK;
++        constexpr uint32_t datasize = kBlockK * (kBlockM + kBlockN) * sizeof(__half);
+ 
+-
+-        uint32_t pipe = 0;
+-        uint32_t next_pipe = (pipe + 1) % Pipeline;
+-        // 已预取 stage 0。TMA 从 stage 1 等 empty，MMA 从 stage 0 等 full。
+-        uint32_t empty_phase = 1, full_phase = 0;
+-        uint32_t tmem_full_phase = 0, tmem_empty_phase = 1;
+         if(tid == 0){
+-            for(int p = 0; p < Pipeline; p++){
++            for(int p = 0; p < Pipeline; ++p){
+                 mbar_init(empty_bar[p]);
+                 mbar_init(full_bar[p]);
+             }
+             mbar_init(tmem_empty_bar);
+             mbar_init(tmem_full_bar);
++            fence_proxy();
+         }
+         __syncthreads();
+         
+-        //三个角色  TMA loader  MMA customer  Epilogue customer
+-        //因为tcgen05.ld加载TMEM的时候，有线程限制, warp0负责ld 0-31 lane, warp1负责ld 32-64 lane ...
+-        //所以Epilogue customer必须使用一整个warpgroup
+-        //故这里定义warpgroup0为Epilogue customer,warpgroup1 warp0 为TMA loader, warp1 MMA customer
+-        //一共196个线程, 如果要执行setmaxnreg，就必须用256个线程，即使有两个线程空闲
+-        //PTX 的 setmaxnreg 支持动态调整寄存器分配，但要求同一个 Warpgroup 内的所有 warp 执行相同的 setmaxnreg 指令。
+-
+-        //先执行TMA
+-        constexpr uint32_t datasize = kBlockK * (kBlockM + kBlockN) * sizeof(__half); 
+-        constexpr uint32_t a_tilesize = kBlockK * kBlockM * sizeof(__half); 
+-        constexpr uint32_t b_tilesize = kBlockK * kBlockN * sizeof(__half);
+-        const uint32_t tile_num = k / kBlockK;
+-        uint32_t m_start = (bidx / n_work) * kBlockM;
+-        uint32_t n_start = (bidx % n_work) * kBlockN;
+-        
+-        uint32_t k_start = 0;
+-
+-        __half* a_addr = addr_off(a_smem, 0, kBlockM), *b_addr = addr_off(b_smem, 0, kBlockN);
+-        __half* a_next_addr = addr_off(a_smem, 1, kBlockM), *b_next_addr = addr_off(b_smem, 1, kBlockN);
+-
++        // 保留 v8 的首块预取，与 warp 0 分配 TMEM 并行。
+         if(warp == 4 && lane == 0 && bidx < total_work){
+-            arrive_expect_tx(full_bar[pipe], datasize);
+-            tma_load(a_addr, full_bar[pipe], &a_tmap, 0, m_start);
+-            tma_load(b_addr, full_bar[pipe], &b_tmap, 0, n_start);
++            arrive_expect_tx(full_bar[0], datasize);
++            tma_load(a_smem, full_bar[0], &a_tmap, 0, (bidx / n_work) * kBlockM);
++            tma_load(b_smem, full_bar[0], &b_tmap, 0, (bidx % n_work) * kBlockN);
+         }
+-
+-        //分配TMEM
+-        
+         if(warp == 0){
+             tmem_alloc(tmem_addr, kBlockN);
+         }
+-
+         __syncthreads();
+         const uint32_t tmem = tmem_addr;
+ 
++        if(warp == 4 && lane == 0){
++            // TMA 从 stage 1 继续。只跳过本 CTA 已预取的第一个 K tile。
++            uint32_t pipe = 1, empty_phase = 1;
++            for(uint32_t task = bidx; task < total_work; task += CtaNum){
++                const uint32_t m_start = (task / n_work) * kBlockM;
++                const uint32_t n_start = (task % n_work) * kBlockN;
++                for(uint32_t loop = (task == bidx ? 1u : 0u); loop < tile_num; ++loop){
++                    const uint32_t k_start = loop * kBlockK;
++                    wait_mbar(empty_bar[pipe], empty_phase);
++                    arrive_expect_tx(full_bar[pipe], datasize);
++                    tma_load(addr_off(a_smem, pipe, kBlockM), full_bar[pipe], &a_tmap, k_start, m_start);
++                    tma_load(addr_off(b_smem, pipe, kBlockN), full_bar[pipe], &b_tmap, k_start, n_start);
+ 
+-        for(int task = bidx; task < total_work; task += CtaNum){
+-            if(warp == 5)
+-                wait_mbar(tmem_empty_bar, tmem_empty_phase);
+-            m_start = (task / n_work) * kBlockM;
+-            n_start = (task % n_work) * kBlockN;
+-            // k_start = 0;
+-            for(int loop = 0; loop < tile_num; loop++){
+-                k_start = (loop + 1) * kBlockK;
+-                if(warp == 4 && lane == 0 && loop + 1 < tile_num){
+-                    wait_mbar(empty_bar[next_pipe], empty_phase);
+-                    arrive_expect_tx(full_bar[next_pipe], datasize);
+-                    tma_load(a_next_addr, full_bar[next_pipe], &a_tmap, k_start, m_start);
+-                    tma_load(b_next_addr, full_bar[next_pipe], &b_tmap, k_start, n_start);
+-                }else if(warp == 4 && lane == 0 && loop + 1 == tile_num && task + CtaNum < total_work){
+-                    wait_mbar(empty_bar[next_pipe], empty_phase);
+-                    arrive_expect_tx(full_bar[next_pipe], datasize);
+-                    tma_load(a_next_addr, full_bar[next_pipe], &a_tmap, 0, (task+CtaNum) / n_work * kBlockM);
+-                    tma_load(b_next_addr, full_bar[next_pipe], &b_tmap, 0, (task+CtaNum) % n_work * kBlockN);
++                    pipe = (pipe + 1) % Pipeline;
++                    empty_phase ^= (pipe == 0);
+                 }
+-
+-                fence_proxy();
+-
+-                if(warp == 5){
++            }
++        }else if(warp == 5){
++            // MMA 按 K tile 消费 SMEM，跨 task 保留 stage 和 phase。
++            uint32_t pipe = 0, full_phase = 0;
++            uint32_t tmem_empty_phase = 1;
++            for(uint32_t task = bidx; task < total_work; task += CtaNum){
++                wait_mbar(tmem_empty_bar, tmem_empty_phase);
++                for(uint32_t loop = 0; loop < tile_num; ++loop){
+                     wait_mbar(full_bar[pipe], full_phase);
+-
+                     asm volatile(
+                         "tcgen05.fence::after_thread_sync;"
+                         ::: "memory"
+                     );
+-                    // warp_sync();
+                     if(lane == 0){
++                        __half* a_addr = addr_off(a_smem, pipe, kBlockM);
++                        __half* b_addr = addr_off(b_smem, pipe, kBlockN);
+                         for(int tile = 0; tile < kBlockK; tile += ktileK){
+-                            mma_fp16(tmem, make_desc(a_addr + tile), make_desc(b_addr + tile), (tile != 0)||(loop!=0));
++                            mma_fp16(tmem, make_desc(a_addr + tile), make_desc(b_addr + tile), (tile != 0) || (loop != 0));
+                         }
+                         mma_commit(empty_bar[pipe]);
+                     }
+                     warp_sync();
+-                }
+-
+-                pipe = next_pipe;
+-                next_pipe = (pipe + 1) % Pipeline;
+-                // 各自回到 stage 0 时翻转 phase，跨 task 连续推进。
++                    pipe = (pipe + 1) % Pipeline;
+                 full_phase ^= (pipe == 0);
+-                empty_phase ^= (next_pipe == 0);
+-                a_addr = a_next_addr;
+-                b_addr = b_next_addr;
+-                a_next_addr = addr_off(a_smem, next_pipe, kBlockM);
+-                b_next_addr = addr_off(b_smem, next_pipe, kBlockN);
+             }
+-            if(warp == 5 && lane == 0)
++                if(lane == 0)
+                 mma_commit(tmem_full_bar);
+             tmem_empty_phase ^= 1;
+-            //加载TMEM数据到寄存器
+-            if(warpgroup == 0){
++            }
++        }else if(warpgroup == 0){
++            // Warp 0–3 每个 task 只读一次 TMEM，不参与 K 循环。
++            const uint32_t warp_tmem = tmem + ((warp * WarpSize) << 16);
++            uint32_t tmem_full_phase = 0;
++            for(uint32_t task = bidx; task < total_work; task += CtaNum){
++                const uint32_t m_start = (task / n_work) * kBlockM;
++                const uint32_t n_start = (task % n_work) * kBlockN;
+                 uint32_t output[kBlockN];
+-                uint32_t warp_tmem = tmem + ((warp * 32) << 16);
+                 wait_mbar(tmem_full_bar, tmem_full_phase);
+                 asm volatile(
+                     "tcgen05.fence::after_thread_sync;\n\t"
+@@ -359,14 +321,13 @@
+                         ::: "memory"
+                     );
+                 }
+-                // __syncthreads();
+                 asm volatile(
+                     "barrier.cta.sync 1, 128;"
+                     ::: "memory"
+                 );
+-            }
+                 tmem_full_phase ^= 1;
+             }
++        }
+ 
+         __syncthreads();
+         if(warp == 0)
+@@ -374,7 +335,7 @@
+     }
+ }
+ 
+-cudaError_t launch_gemm_v8(const __half* a, const __half* b, __half* d, int m, int n, int k, cudaStream_t stream = nullptr){
++cudaError_t launch_gemm_v9(const __half* a, const __half* b, __half* d, int m, int n, int k, cudaStream_t stream = nullptr){
+     if(m <= 0 || n <= 0 || k <= 0 || m % kBlockM != 0 || n % kBlockN != 0 || k % 64!= 0)
+         return cudaErrorInvalidValue;
+     CUtensorMap __align__(128) a_tensormap;
+@@ -444,13 +405,13 @@
+         return cudaErrorInvalidValue; 
+     const size_t ESmemSize = kBlockK * (kBlockM + kBlockN) * sizeof(__half) * Pipeline + kBlockM * kBlockN * sizeof(__half);
+     const auto status = cudaFuncSetAttribute(
+-        gemm_v8,
++        gemm_v9,
+         cudaFuncAttributeMaxDynamicSharedMemorySize,
+         ESmemSize
+     );
+     if (status != cudaSuccess) return status;
+     const dim3 grid(CtaNum);
+     const dim3 block(192);
+-    gemm_v8<<<grid, block, ESmemSize, stream>>>(a, b, d, m, n, k, a_tensormap, b_tensormap, d_tensormap);
++    gemm_v9<<<grid, block, ESmemSize, stream>>>(a, b, d, m, n, k, a_tensormap, b_tensormap, d_tensormap);
+     return cudaGetLastError();
+ }

@@ -1,0 +1,13 @@
+$ /usr/local/cuda/bin/nvcc -O3 -std=c++17 -gencode=arch=compute_103a,code=sm_103a --expt-relaxed-constexpr -Xptxas=-v -Dlaunch_gemm_v3=launch_candidate /tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v3.cu /tmp/gemm-v6-bench-1215-9f37/run2/bench_gemm.o -lcuda -o /tmp/gemm-v6-bench-1215-9f37/run2/gemm_v3
+/tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v3.cu(101): warning #177-D: variable "lane" was declared but never referenced
+          uint32_t lane = tid % WarpSize;
+                   ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__93295311_10_gemm_v3_cu_8c93cde87gemm_v3EPK6__halfS2_PS0_ii' for 'sm_103a'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__93295311_10_gemm_v3_cu_8c93cde87gemm_v3EPK6__halfS2_PS0_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 135 registers, used 1 barriers, 32780 bytes smem
+ptxas info    : Compile time = 46.175 ms

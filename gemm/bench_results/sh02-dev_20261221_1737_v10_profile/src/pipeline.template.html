@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEMM v10 · B300 流水线</title>
+<style>
+:root{--navy:#142c40;--sub:#536879;--light:#e0e7eb;--bg:#f2f5f7;--tma:#007c75;--mma:#295bb9;--epi:#7a4baa;--wait:#ffc567;--rest:#dfe6ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+main{max-width:1270px;margin:auto;padding:26px clamp(12px,3vw,45px) 32px}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.5px}h2{font-size:18px}small,.sub,footer{color:var(--sub);font-size:12px}header,.line,.controls,.group,.line2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.group{justify-content:flex-start;gap:8px}.over{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.6px;color:var(--tma)}header{margin-bottom:18px}.card{background:white;border:1px solid #dbe4e9;border-radius:14px;padding:18px 22px;margin:14px 0;box-shadow:0 2px 4px #19345204}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--mma)}button,select{border:1px solid #d0dbe2;background:white;padding:5px 10px;border-radius:7px;font-size:13px}button:hover,select:hover{background:#eff5fb}button:disabled{opacity:.38;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #36b7c1;outline-offset:2px}.pills{background:#e3eaf0;display:flex;gap:3px;padding:3px;border-radius:9px}.pills button{border:0;background:transparent;font-weight:600;color:var(--sub)}.pills button.on{background:var(--navy);color:white}.controls label{color:var(--sub);font-size:12px}.controls select{margin-left:5px;color:var(--navy)}
+.note{background:#e7eef7;border-left:3px solid var(--mma);padding:9px 14px;border-radius:0 7px 7px 0;margin-top:12px;font-size:13px}.badge{font-size:11px;padding:3px 8px;border-radius:5px;font-weight:600;display:inline-block;vertical-align:2px;background:#fdf1d9;color:#855307;margin-right:9px}.real{background:#ddf5ee;color:#006a60}
+.scroll{overflow-x:auto}.grid{display:grid;gap:5px;grid-template-columns:108px repeat(11,minmax(64px,1fr));min-width:880px;margin:12px 2px 6px;padding:2px 0 3px}.grid>*{display:flex;align-items:center;justify-content:center;min-width:0}.grid .lane{flex-direction:column;align-items:flex-start;font-size:14px;font-weight:650}.grid small{font-weight:400;font-size:11px}.head{font:12px ui-monospace,monospace;border:0;color:var(--sub);padding:6px}.head.focus{background:var(--navy);color:white}.cell{flex-direction:column;line-height:1.5;height:51px;border:1px solid transparent;border-radius:6px;font-size:12px;white-space:nowrap;padding:1px}.cell span{font:11px/1.45 ui-monospace,monospace}.empty{background:repeating-linear-gradient(135deg,#f6f8fa,#f6f8fa 5px,#eef2f5 5px,#eef2f5 6px)}.tma{color:#06625f;background:#d7f2ec}.mma{color:#194d99;background:#e0ebfd}.epi{color:#66359a;background:#eee5fa}.cell.focus{border-color:currentColor;box-shadow:0 0 0 1px currentColor}.cell.empty.focus{border:1px dashed #93a5b2;box-shadow:none}.cell.linked:not(.focus){box-shadow:inset 0 -3px currentColor}.cell.warm{background:#edf6f4}.line2{gap:8px;flex-wrap:nowrap}.line2 input{flex:1;min-width:55px}.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}#stepval{min-width:75px;text-align:center}.detail{padding:11px 13px;background:#f4f7fa;border-radius:8px;margin:10px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:12px}.detail b{font-size:13px}.detail div+div{border-left:1px solid #d7e1e8;padding-left:14px}
+.tracks{min-width:690px;display:grid;grid-template-columns:107px 1fr 100px;gap:8px 10px;align-items:center;padding:12px 0 5px}.track{display:flex;align-items:stretch;gap:0;height:30px;background:repeating-linear-gradient(90deg,#f4f7f9,#f4f7f9 calc(25% - 1px),#d9e2e9 calc(25% - 1px),#d9e2e9 25%);border-radius:5px}.bar{min-width:0;overflow:hidden;white-space:nowrap;border:none;border-radius:0;padding:0;display:block;font-size:12px;line-height:30px;font-weight:550;box-shadow:inset -1px 0 #ffffff9c}.bar:first-child{border-radius:5px 0 0 5px}.bar:last-child{border-radius:0 5px 5px 0}.bar:hover,.bar:focus{filter:brightness(.92);outline:1px solid var(--navy);outline-offset:-1px}.num{text-align:right;font:13px ui-monospace,monospace}.tracks .lane{border:none;font-weight:600;font-size:13px;text-align:left;padding:4px 6px}.lane.sel{box-shadow:inset 3px 0 var(--navy)}.legend{font-size:12px;color:var(--sub);display:flex;gap:6px 17px;flex-wrap:wrap;margin:9px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.axis{display:flex;justify-content:space-between;font:11px ui-monospace,monospace;color:var(--sub)}.info{font-size:13px;padding:9px 12px;border-radius:7px;background:#f1f5f8;margin:10px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{padding:6px 10px;text-align:right;border-bottom:1px solid #e6ebef}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}th{font-size:12px;font-weight:500;color:var(--sub)}summary{cursor:pointer;font-weight:600}details p{font-size:13px;margin-top:10px}footer{margin-top:16px}a{color:#235a99}#warp{margin-left:5px}
+@media(max-width:780px){main{padding-top:14px}.card{padding:13px}.detail{grid-template-columns:1fr;gap:6px}.detail div+div{border:0;padding:0}.controls{gap:6px}header{margin-bottom:10px}h1{font-size:22px}.grid{grid-template-columns:82px repeat(11,68px);min-width:885px}.scroll{padding-bottom:4px}.line2{gap:4px}.line2 button{padding:5px 8px}.group{gap:5px}.grid>.lane{position:sticky;left:0;background:white;z-index:1}.tracks{min-width:670px}}
+@media print{main{padding:0}.card{break-inside:avoid}body{background:white;zoom:75%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.scroll{overflow:visible}}
+</style>
+<main>
+<header><div><div class="over">NVIDIA B300 &nbsp; / &nbsp; GEMM v10 &nbsp; / &nbsp; CLOCK64</div><h1>Warp 流水线与等待周期</h1></div>
+<div class="sub">M = N = 4096　·　Tile 128 × 128 × 64<br>SMEM 4 级　·　TMEM 2 级　·　148 CTA</div></header>
+<div class="controls"><div class="group"><div class="pills" id="ks"><button data-k="64">K = 64</button><button data-k="4096">K = 4096</button></div><label>轮次<select id="run"><option value="-1">全部 5 轮</option></select></label><label>CTA<select id="cta"><option value="-1">全部 148 个</option></select></label></div><div class="group"><small id="sample"></small><button id="reset">重置</button></div></div>
+<div id="insight" class="note"></div>
+<section class="card">
+<div class="line"><h2><span class="badge">源码示意</span>数据如何流过三个角色</h2><div class="group"><small id="demo"></small><select id="jump" aria-label="跳到输出块写回"></select></div></div>
+<p class="sub" style="margin-top:6px">每列为一个逻辑步，不代表时长。示例假设 TMA 先发 3 块，随后每步推进一个 K 分块。真实启动间隔、重叠和停顿未记录。</p>
+<div class="scroll" id="scroller"><div class="grid" id="grid"></div></div>
+<div class="line2"><button id="prev" aria-label="上一步">←</button><input type="range" id="step" min="0" aria-label="逻辑步"><button id="next" aria-label="下一步">→</button><span class="mono" id="stepval"></span></div>
+<div id="detail" class="detail"></div>
+<div class="sub">D 表示该 CTA 的第几个输出块，k 是块内的 K 分块序号，均从 0 开始。S0–S3 和 T0–T1 分别代表 SMEM、TMEM 槽。点击色块，底线标出该输出块的其他步骤。条纹表示该示例在此步没有安排对应操作。</div>
+</section>
+<section class="card">
+<div class="line"><h2><span class="badge real">实测累计</span>每个 Warp 的周期分布</h2><div class="pills" id="modes"><button data-mode="cyc">平均周期</button><button data-mode="pct">角色占比</button></div></div>
+<p class="sub" style="margin-top:5px">每行把相同阶段的耗时合并。横轴从各自的零点累加，条段位置不代表发生时刻。悬停或点击色块查看数值。</p>
+<div class="legend" id="legend"></div><div class="scroll"><div class="tracks" id="tracks"></div></div>
+<div class="info" id="readout" aria-live="polite"></div>
+<div class="line"><div><b>阶段明细</b><select id="warp" aria-label="选择 Warp"></select></div><small id="counts"></small></div>
+<div class="scroll"><table><thead><tr><th>阶段</th><th>埋点字段</th><th>平均周期 / CTA</th><th>占角色时间</th><th>总次数</th><th>周期 / 次</th></tr></thead><tbody id="stats"></tbody></table></div>
+<div class="sub" id="setup" style="margin-top:9px"></div>
+</section>
+<details class="card"><summary>采集口径与图例</summary>
+<p>图中内嵌了 8,880 条 v10 记录，每轮保留最后一次调用的 148 个 CTA，每 CTA 六个 Warp，各取 lane 0。每个 CTA 按编号步进 148 处理 6 或 7 个输出块。上图只演示源码允许的一种顺序，不用阶段均值伪造事件时间戳。</p>
+<p>W4 在启动阶段预取第一个 K 分块。其后等 empty_bar 再发 TMA，TMA 完成后 full_bar 通知 W5。W5 等 tmem_empty_bar 后开始该输出块，逐 K 分块等 full_bar，发出 4 条 MMA 并提交 empty_bar。最后提交 tmem_full_bar。W0–3 读取 TMEM 并同步，W0 释放 TMEM，随后转换、写 SMEM。只有 W0 的 lane 0 提交两次 TMA Store 并等待源 SMEM 可复用。</p>
+<p>role 从启动同步后到末尾 CTA 同步前。平均周期是所选样本的累计周期除以 CTA 样本数。占比按阶段总周期除以该 Warp 的 role 总周期。各 Warp 可同时工作，不能相加估算 kernel 耗时。周期 / 次按总周期除以总事件数，TMA 不计首块预取。等待含检查开销，发射区间含指令准备和同步，无法单独量出异步硬件执行时间。</p>
+<p>其他包括循环控制、计时开销、未分拆的同步。store_sync 和 tail 附近存在 BAR.SYNC.DEFER_BLOCKING，不独立解释为完整等待。setup 含首次预取和分配所在的启动区间，未计入 role。埋点版相对基准的中位耗时增加约 2.21%（K=4096）和 3.06%（K=64）。</p>
+</details>
+<footer>2026-12-21　sh02-dev　·　GPU 0　·　<code>gemm_v10.cu</code>　<button id="download">导出所选原始 CSV</button></footer>
+</main>
+<script>
+'use strict';
+const csv=`__CSV__`;
+const [header,...lines]=csv.trim().split(/\r?\n/), fields=header.split(',');
+const rows=lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[fields[i],Number(v)])));
+const $=id=>document.getElementById(id),fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const opt=(x,l)=>'<option value="'+x+'">'+l+'</option>', seq=n=>Array.from({length:n},(_,i)=>i);
+let K=64,mode='cyc',W=5,selected,agg,N,B,L,end,step=4,cta=0;
+const names=['Epilogue','Epilogue','Epilogue','Epilogue','TMA','MMA'],order=[4,5,0,1,2,3], type=w=>w==4?'tma':w==5?'mma':'epi';
+$('run').innerHTML+=seq(5).map(i=>opt(i+1,'第 '+(i+1)+' 轮')).join('');
+$('cta').innerHTML+=seq(148).map(i=>opt(i,'CTA '+i)).join('');
+$('warp').innerHTML=order.map(w=>opt(w,'W'+w+' · '+names[w])).join('');
+function diagram(chosen){
+ step=Math.max(0,Math.min(step,end));$('step').value=step;$('stepval').textContent=step+' / '+end;
+ $('prev').disabled=!step;$('next').disabled=step==end;
+ const first=Math.max(0,Math.min(end-10,step-5)),steps=seq(11).map(i=>first+i);
+ const cur=Math.min(N-1,Math.floor(Math.max(0,step-3)/B));
+ const data=(s,w)=>{
+  let g=w==4?s:s-3;
+  if(w==0){
+   if(g<=0||g>L||g%B)return null;
+   const d=g/B-1;return {d,lab:'D'+d+' 写回',meta:'T'+d%2+' → D'};
+  }
+  if(g<0||g>=L)return null;
+  const d=Math.floor(g/B),j=g%B;
+  return {g,d,j,lab:'D'+d+' · k'+j,meta:w==4?(g?'载入 S'+(g%4):'预取 S0'):'S'+g%4+' → T'+d%2}
+ };
+ const focus=chosen??data(step,0)?.d??cur;
+ $('jump').value=focus;
+ let html='<small>逻辑步 →</small>'+steps.map(s=>s>end?'<span></span>':'<button data-s="'+s+'" class="head '+(s===step?'focus':'')+'">'+s+'</button>').join('');
+ for(const w of [4,5,0]){
+  html+='<div class="lane">'+names[w]+'<small>'+(w===0?'Warp 0–3':'Warp '+w)+'</small></div>';
+  for(const s of steps){
+   const r=data(s,w),cls=r?type(w)+(r.d==focus?' linked':'')+(w==4&&!s?' warm':''):'empty';
+   html+=s>end?'<span></span>':'<button data-d="'+(r?r.d:-1)+'" data-s="'+s+'" aria-label="第 '+s+' 步 '+names[w]+' '+(r?r.lab+' '+r.meta:'空')+'" class="cell '+cls+(s===step?' focus':'')+'">'+(r?'<b>'+r.lab+'</b><span>'+r.meta+'</span>':'')+'</button>'
+  }
+ }
+ $('grid').innerHTML=html;
+ const a=data(step,4),m=data(step,5),e=data(step,0);
+ const desc=(name,txt)=>'<div><b>'+name+'</b><br>'+txt+'</div>';
+ let t=a?('D'+a.d+' · K ['+a.j*64+', '+(a.j+1)*64+') → S'+a.g%4+'。'+(a.g?'等 empty['+a.g%4+']，phase '+(1^((a.g>>2)&1))+'。':'启动时预取，不计入 issue_tma。')):'已发出本 CTA 的全部输入请求。';
+ let u=m?('D'+m.d+' 等 full['+m.g%4+']，phase '+((m.g>>2)&1)+'。4 条 MMA 累加至 T'+m.d%2+'。'+(m.j==B-1?'提交 TMEM full。':'')):(step<3?'示意中的预取阶段。':'该 CTA 的最后一组 MMA 已提交。');
+ let z='该步未安排输出读取。';
+ if(e){
+  const id=cta+e.d*148;
+  z='D'+e.d+' 读 T'+e.d%2+'，释放后转换、写回。输出块坐标 ('+Math.floor(id/32)+', '+id%32+')。';
+ }
+ $('detail').innerHTML=desc('W4 · TMA',t)+desc('W5 · MMA',u)+desc('W0–3 · Epilogue',z);
+ const f=$('grid').querySelector('button.head.focus'),sc=$('scroller');
+ if(f&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=Math.max(0,f.offsetLeft-$('grid').offsetLeft-sc.clientWidth*.5);
+}
+const defs={
+ wait_empty:['等 SMEM 空位','#ffc567'],issue_tma:['发射 TMA','#007c75'],
+ wait_tmem_empty:['等 TMEM 空位','#ffc567'],wait_full:['等 SMEM 数据','#f49a51'],
+ issue_mma:['发射 MMA','#295bb9'],wait_tmem_full:['等 TMEM 结果','#ffc567'],
+ load_tmem:['读 TMEM','#615bc0'],release_tmem:['释放 TMEM','#9981ce'],
+ convert_smem:['转换并写 SMEM','#7a4baa'],store_group:['TMA 写回与等待','#ad477b'],other:['其他','#dfe6ed']};
+const stages=w=>(w==4?['wait_empty','issue_tma']:w==5?['wait_tmem_empty','wait_full','issue_mma']:['wait_tmem_full','load_tmem','release_tmem','convert_smem',...(w==0?['store_group']:[])]).concat('other');
+function getStats(w){
+ const records=selected.filter(r=>r.warp===w),n=records.length,sum=f=>records.reduce((s,r)=>s+r[f],0);
+ const roles=sum('role'),tasks=sum('tasks'),tiles=sum('tiles'),list=stages(w);let remaining=roles;
+ const parts=list.map(f=>{
+  const total=f==='other'?remaining:sum(f);
+  remaining-=total;
+  const count=f=='other'?0:w==4?tiles-n:w==5&&f!='wait_tmem_empty'?tiles:tasks;
+  return {f,avg:total/n,pct:total*100/roles,count,each:count?total/count:0}
+ });
+ return {w,n,roles,avg:roles/n,tasks,tiles,parts,setup:sum('setup')/n,alloc:sum('alloc')/n}
+}
+const pct=(w,field)=>agg[w].parts.find(x=>x.f==field).pct;
+function info(w,p){
+ $('readout').innerHTML='<b>W'+w+' · '+defs[p.f][0]+'</b>　'+fmt(p.avg,1)+' 周期 / CTA　·　'+fmt(p.pct,2)+'%'+(p.count?'　·　'+fmt(p.each,2)+' 周期 / 次　·　'+fmt(p.count)+' 次':'　·　未单列的角色时间')+'　<code>'+p.f+'</code>';
+}
+function table(){
+ const a=agg[W];$('warp').value=W;
+ $('counts').textContent=fmt(a.n)+' 个 CTA 样本 · '+fmt(a.tasks)+' 个输出块 · '+fmt(a.tiles)+' 个 K 分块';
+ $('stats').innerHTML=a.parts.map(p=>'<tr><td>'+defs[p.f][0]+'</td><td><code>'+p.f+'</code></td><td>'+fmt(p.avg,1)+'</td><td>'+fmt(p.pct,2)+'%</td><td>'+(p.count?fmt(p.count):'—')+'</td><td>'+(p.count?fmt(p.each,2):'—')+'</td></tr>').join('');
+ $('setup').textContent='另计启动区间 '+fmt(a.setup,1)+' 周期 / CTA'+(W==0?'，含 TMEM 分配 '+fmt(a.alloc,1)+' 周期':'')+'。'+(W==4?'首块预取计在启动区间。':W==5?'MMA 发射含 fence、描述符计算、4 条 MMA、提交和 Warp 同步。':W==0?'写回含两次 TMA Store、commit 和 wait_group.read。':'本 Warp 不发起 TMA Store，未单独测得最终同步的完整等待。');
+ document.querySelectorAll('[data-warp]').forEach(b=>b.classList.toggle('sel',+b.dataset.warp===W));
+ info(W,a.parts.reduce((x,y)=>x.pct>y.pct?x:y));
+}
+function tracks(){
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+ const max=Math.max(...agg.map(r=>r.avg)),abs=mode=='cyc';
+ const axis=seq(5).map(i=>'<span>'+(abs?fmt(i*max/4):25*i+'%')+'</span>').join('');
+ let html='<small>角色 · Warp</small><div class="axis">'+axis+'</div><small style="text-align:right">周期 / CTA</small>';
+ for(const w of order){
+  const a=agg[w];
+  html+='<button class="lane '+type(w)+'" data-warp="'+w+'">'+names[w]+' · '+w+'</button><div class="track">';
+  for(const [i,p] of a.parts.entries()){
+   const [name,color]=defs[p.f],width=abs?p.avg*100/max:p.pct;
+   const val=abs?fmt(p.avg):fmt(p.pct,1)+'%'; const txt=width>24?name+' '+val:width>9?val:'';
+   html+='<button class="bar" aria-label="W'+w+' '+name+' '+fmt(p.pct,2)+'%" data-w="'+w+'" data-i="'+i+'" style="width:'+width+'%;background:'+color+';color:'+(p.f.startsWith('wait')||p.f=='other'?'#352e26':'white')+'">'+txt+'</button>'
+  }
+  html+='</div><div class="num">'+fmt(a.avg,1)+'</div>'
+ }
+ $('tracks').innerHTML=html;
+ document.querySelectorAll('.bar').forEach(b=>{
+  const w=+b.dataset.w,p=agg[w].parts[+b.dataset.i];
+  b.onfocus=b.onmouseenter=()=>info(w,p);
+  b.onclick=()=>{W=w;table();info(w,p)}
+ });
+ document.querySelectorAll('[data-warp]').forEach(b=>b.onclick=()=>{W=+b.dataset.warp;table()});
+ table()
+}
+function refresh(restart=false){
+ const run=+$('run').value,c=+$('cta').value;
+ selected=rows.filter(r=>r.k===K&&(run<0||r.run===run)&&(c<0||r.cta===c));
+ agg=seq(6).map(getStats);
+ cta=c<0?0:c; N=selected.find(r=>r.cta==cta).tasks; B=K/64; L=N*B;end=L+3;
+ if(restart)step=B+3;
+ $('sample').textContent=fmt(selected.length)+' 条 Warp 记录';
+ $('demo').textContent='示例 CTA '+cta+' · '+N+' 个输出块';
+ $('jump').innerHTML=seq(N).map(i=>opt(i,'写回 D'+i)).join('');
+ $('step').max=end;
+ $('insight').innerHTML=K==64?'<b>K = 64　写回端的压力更明显</b>　MMA 等 TMEM 空位占 W5 的 '+fmt(pct(5,'wait_tmem_empty'),2)+'%。转换、写 SMEM 与 TMA 写回合占 W0 的 '+fmt(pct(0,'convert_smem')+pct(0,'store_group'),2)+'%。':'<b>K = 4096　写回端在等计算结果</b>　W0 等 TMEM 结果占 '+fmt(pct(0,'wait_tmem_full'),2)+'%，W4 等 SMEM 空位占 '+fmt(pct(4,'wait_empty'),2)+'%。W5 等 TMEM 空位仅占 '+fmt(pct(5,'wait_tmem_empty'),2)+'%。';
+ document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k===K));
+ diagram();tracks()
+}
+$('legend').innerHTML=[['等待空位或结果','#ffc567'],['等 SMEM 数据','#f49a51'],['TMA 发射','#007c75'],['MMA 发射','#295bb9'],['读出、释放与转换','#7a4baa'],['TMA 写回与等待','#ad477b'],['其他','#dfe6ed']].map(([t,c])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join('');
+$('grid').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){step=+b.dataset.s;diagram(+b.dataset.d>=0?+b.dataset.d:undefined)}};
+$('jump').onchange=()=>{step=(+$('jump').value+1)*B+3;diagram()};
+$('step').oninput=()=>{step=+$('step').value;diagram()};
+$('prev').onclick=()=>{step--;diagram()};$('next').onclick=()=>{step++;diagram()};
+$('warp').onchange=()=>{W=+$('warp').value;table()};
+$('cta').onchange=$('run').onchange=()=>refresh();
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K=+b.dataset.k;refresh(true)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;tracks()});
+$('reset').onclick=()=>{K=64;mode='cyc';W=5;$('cta').value=$('run').value=-1;refresh(true)};
+$('download').onclick=()=>{
+ const text=[header,...selected.map(r=>fields.map(f=>r[f]).join(','))].join('\n')+'\n';
+ const a=document.createElement('a');a.download='v10_k'+K+'_run'+$('run').value+'_cta'+$('cta').value+'.csv';a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+refresh(true)
+</script>
+</html>

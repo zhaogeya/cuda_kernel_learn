@@ -1,0 +1,66 @@
+--- gemm/bench_results/yc-dev-32_20261221_1556_v8_stack/before.cu.txt	2026-12-21 15:56:28
++++ gemm/gemm_v8.cu	2026-12-21 15:56:40
+@@ -218,8 +218,8 @@
+ 
+         uint32_t pipe = 0;
+         uint32_t next_pipe = (pipe + 1) % Pipeline;
+-        uint32_t empty_phase[Pipeline] = {0, 1};
+-        uint32_t full_phase[Pipeline] = {0, 0};
++        // 已预取 stage 0。TMA 从 stage 1 等 empty，MMA 从 stage 0 等 full。
++        uint32_t empty_phase = 1, full_phase = 0;
+         uint32_t tmem_full_phase = 0, tmem_empty_phase = 1;
+         if(tid == 0){
+             for(int p = 0; p < Pipeline; p++){
+@@ -256,7 +256,6 @@
+             tma_load(a_addr, full_bar[pipe], &a_tmap, 0, m_start);
+             tma_load(b_addr, full_bar[pipe], &b_tmap, 0, n_start);
+         }
+-        //phase[pipe] = 1;
+ 
+         //分配TMEM
+         
+@@ -277,12 +276,12 @@
+             for(int loop = 0; loop < tile_num; loop++){
+                 k_start = (loop + 1) * kBlockK;
+                 if(warp == 4 && lane == 0 && loop + 1 < tile_num){
+-                    wait_mbar(empty_bar[next_pipe], empty_phase[next_pipe]);
++                    wait_mbar(empty_bar[next_pipe], empty_phase);
+                     arrive_expect_tx(full_bar[next_pipe], datasize);
+                     tma_load(a_next_addr, full_bar[next_pipe], &a_tmap, k_start, m_start);
+                     tma_load(b_next_addr, full_bar[next_pipe], &b_tmap, k_start, n_start);
+                 }else if(warp == 4 && lane == 0 && loop + 1 == tile_num && task + CtaNum < total_work){
+-                    wait_mbar(empty_bar[next_pipe], empty_phase[next_pipe]);
++                    wait_mbar(empty_bar[next_pipe], empty_phase);
+                     arrive_expect_tx(full_bar[next_pipe], datasize);
+                     tma_load(a_next_addr, full_bar[next_pipe], &a_tmap, 0, (task+CtaNum) / n_work * kBlockM);
+                     tma_load(b_next_addr, full_bar[next_pipe], &b_tmap, 0, (task+CtaNum) % n_work * kBlockN);
+@@ -291,7 +290,7 @@
+                 fence_proxy();
+ 
+                 if(warp == 5){
+-                    wait_mbar(full_bar[pipe], full_phase[pipe]);
++                    wait_mbar(full_bar[pipe], full_phase);
+ 
+                     asm volatile(
+                         "tcgen05.fence::after_thread_sync;"
+@@ -307,10 +306,11 @@
+                     warp_sync();
+                 }
+ 
+-                empty_phase[next_pipe] ^= 1;
+-                full_phase[pipe] ^= 1;
+                 pipe = next_pipe;
+                 next_pipe = (pipe + 1) % Pipeline;
++                // 各自回到 stage 0 时翻转 phase，跨 task 连续推进。
++                full_phase ^= (pipe == 0);
++                empty_phase ^= (next_pipe == 0);
+                 a_addr = a_next_addr;
+                 b_addr = b_next_addr;
+                 a_next_addr = addr_off(a_smem, next_pipe, kBlockM);
+@@ -453,4 +453,4 @@
+     const dim3 block(192);
+     gemm_v8<<<grid, block, ESmemSize, stream>>>(a, b, d, m, n, k, a_tensormap, b_tensormap, d_tensormap);
+     return cudaGetLastError();
+-}
+\ No newline at end of file
++}

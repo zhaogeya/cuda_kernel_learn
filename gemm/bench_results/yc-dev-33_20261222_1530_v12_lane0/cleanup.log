@@ -1,0 +1,5 @@
+NAME                        UID                                    NODE                IMAGE                                                                                                                   RESTARTS
+gemm-v12-1222-766019-1530   8b890a18-f8aa-4418-a25c-a6fe493c2d87   host-10-119-80-33   registry.cn-yc-01.sensecore.cn/ccr-axion/vllm@sha256:11d4cc99f33df0c84eafe8d9236d468821067be256b840f586b932f7e51c07f0   0
+pod "gemm-v12-1222-766019-1530" deleted from internal namespace
+POD_ABSENT
+  nvidia.com/gpu           0            0

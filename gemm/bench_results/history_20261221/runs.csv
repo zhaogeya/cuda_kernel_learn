@@ -1,0 +1,497 @@
+﻿batch,version,group,rep,M,N,K,us,cutlass_us,validation,log
+A,v1,main,1,4096,4096,64,219.491195679,9.119039774,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v1_4096x4096x64.log
+A,v2,main,1,4096,4096,64,224.339847565,9.111999869,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v2_4096x4096x64.log
+A,v3,main,1,4096,4096,64,224.581127167,9.111359715,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v3_4096x4096x64.log
+A,v4,main,1,4096,4096,64,22.105920315,9.118080139,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v4_4096x4096x64.log
+A,v5,main,1,4096,4096,64,22.882239819,9.109119773,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v5_4096x4096x64.log
+A,v6,main,1,4096,4096,64,18.77120018,9.114239812,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v6_4096x4096x64.log
+A,v3,main,1,4096,4096,4096,5656.400146484,86.91072464,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v3_4096x4096x4096.log
+A,v4,main,1,4096,4096,4096,490.211181641,87.083520889,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v4_4096x4096x4096.log
+A,v5,main,1,4096,4096,4096,255.13376236,87.041597366,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v5_4096x4096x4096.log
+A,v6,main,1,4096,4096,4096,238.334712982,87.036476135,cutlass_exact,../sh02-b300-9_20261215_run2/gemm_v6_4096x4096x4096.log
+B,v7,main,1,4096,4096,64,20.47647953,9.094079733,cutlass_exact,v7_b300_30.log
+B,v6,main,1,4096,4096,64,18.84032011,9.08544004,cutlass_exact,v7_b300_30.log
+B,v6,main,2,4096,4096,64,18.837440014,9.080320001,cutlass_exact,v7_b300_30.log
+B,v7,main,2,4096,4096,64,20.478401184,9.080320001,cutlass_exact,v7_b300_30.log
+B,v7,main,3,4096,4096,64,20.473918915,9.084799886,cutlass_exact,v7_b300_30.log
+B,v6,main,3,4096,4096,64,18.842879534,9.084479809,cutlass_exact,v7_b300_30.log
+B,v7,main,1,4096,4096,192,27.513599396,11.214720011,cutlass_exact,v7_b300_30.log
+B,v6,main,1,4096,4096,192,23.846399784,11.2233603,cutlass_exact,v7_b300_30.log
+B,v6,main,2,4096,4096,192,23.848640919,11.21440053,cutlass_exact,v7_b300_30.log
+B,v7,main,2,4096,4096,192,27.522881031,11.216319799,cutlass_exact,v7_b300_30.log
+B,v7,main,3,4096,4096,192,27.512640953,11.217600107,cutlass_exact,v7_b300_30.log
+B,v6,main,3,4096,4096,192,23.847999573,11.218880415,cutlass_exact,v7_b300_30.log
+B,v7,main,1,4096,4096,4096,270.126724243,88.858556747,cutlass_exact,v7_b300_30.log
+B,v6,main,1,4096,4096,4096,243.96736145,88.759679794,cutlass_exact,v7_b300_30.log
+B,v6,main,2,4096,4096,4096,244.05216217,88.775043488,cutlass_exact,v7_b300_30.log
+B,v7,main,2,4096,4096,4096,270.153923035,88.720960617,cutlass_exact,v7_b300_30.log
+B,v7,main,3,4096,4096,4096,270.25056839,88.859519958,cutlass_exact,v7_b300_30.log
+B,v6,main,3,4096,4096,4096,244.042243958,88.787517548,cutlass_exact,v7_b300_30.log
+C,v6,index,1,4096,4096,64,18.844481,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,1,4096,4096,64,20.453441,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,1,4096,4096,64,18.17888,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,2,4096,4096,64,20.460801,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,2,4096,4096,64,18.17888,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,2,4096,4096,64,18.84896,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,3,4096,4096,64,18.17632,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,3,4096,4096,64,18.85312,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,3,4096,4096,64,20.453119,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,4,4096,4096,64,18.85504,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,4,4096,4096,64,20.458241,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,4,4096,4096,64,18.17984,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,5,4096,4096,64,20.45248,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,5,4096,4096,64,18.17952,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,5,4096,4096,64,18.85344,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,6,4096,4096,64,18.17952,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,6,4096,4096,64,18.8512,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,6,4096,4096,64,20.45728,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,1,4096,4096,192,23.822081,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,1,4096,4096,192,27.512641,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,1,4096,4096,192,23.974719,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,2,4096,4096,192,27.515841,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,2,4096,4096,192,23.986559,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,2,4096,4096,192,23.820801,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,3,4096,4096,192,23.984001,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,3,4096,4096,192,23.823359,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,3,4096,4096,192,27.515841,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,4,4096,4096,192,23.809919,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,4,4096,4096,192,27.509439,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,4,4096,4096,192,23.98432,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,5,4096,4096,192,27.51008,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,5,4096,4096,192,23.986881,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,5,4096,4096,192,23.82304,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,6,4096,4096,192,23.988161,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,6,4096,4096,192,23.827519,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,6,4096,4096,192,27.51168,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,1,4096,4096,4096,243.509445,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,1,4096,4096,4096,269.713593,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,1,4096,4096,4096,245.902405,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,2,4096,4096,4096,269.683514,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,2,4096,4096,4096,245.888958,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,2,4096,4096,4096,243.447685,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,3,4096,4096,4096,245.862083,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,3,4096,4096,4096,243.486404,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,3,4096,4096,4096,269.665604,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,4,4096,4096,4096,243.432636,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,4,4096,4096,4096,269.702072,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,4,4096,4096,4096,245.85535,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,5,4096,4096,4096,269.700489,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,5,4096,4096,4096,245.903034,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,5,4096,4096,4096,243.433609,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7 常量索引,index,6,4096,4096,4096,245.891514,,bitwise_vs_v6,v7_index_b300_30.log
+C,v6,index,6,4096,4096,4096,243.463364,,bitwise_vs_v6,v7_index_b300_30.log
+C,v7,index,6,4096,4096,4096,269.742088,,bitwise_vs_v6,v7_index_b300_30.log
+D,v6,main,1,4096,4096,64,18.798400164,9.111359715,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,1,4096,4096,64,20.446081161,9.125760198,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,1,4096,4096,64,19.372479916,9.116160274,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,1,4096,4096,192,23.84704113,11.268800497,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,1,4096,4096,192,27.558400631,11.263680458,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,1,4096,4096,192,23.836479187,11.262079477,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,1,4096,4096,256,26.460158825,11.978240013,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,1,4096,4096,256,31.09568119,11.976319551,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,1,4096,4096,256,25.756158829,11.982400417,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,1,4096,4096,4096,236.366710663,87.689275742,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,1,4096,4096,4096,265.815048218,87.717123032,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,1,4096,4096,4096,230.045433044,87.721595764,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,2,4096,4096,64,20.450561047,9.113919735,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,2,4096,4096,64,19.380480051,9.120960236,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,2,4096,4096,64,18.811839819,9.122560024,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,2,4096,4096,192,27.546238899,11.264959574,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,2,4096,4096,192,23.846399784,11.265280247,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,2,4096,4096,192,23.85119915,11.257920265,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,2,4096,4096,256,31.078400612,11.98112011,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,2,4096,4096,256,25.752000809,11.97568059,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,2,4096,4096,256,26.456000805,11.967999935,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,2,4096,4096,4096,266.58208847,87.772798538,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,2,4096,4096,4096,230.192966461,87.880315781,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,2,4096,4096,4096,237.76096344,87.828159332,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,3,4096,4096,64,19.370880127,9.125440121,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,3,4096,4096,64,18.810880184,9.12447989,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,3,4096,4096,64,20.470399857,9.123520255,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,3,4096,4096,192,23.852798939,11.262719631,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,3,4096,4096,192,23.863360882,11.261119843,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,3,4096,4096,192,27.556800842,11.259200573,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,3,4096,4096,256,25.766079426,11.972160339,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,3,4096,4096,256,26.464641094,11.991039515,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,3,4096,4096,256,31.098558903,11.967999935,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,main,3,4096,4096,4096,227.225284576,87.705278397,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v6,main,3,4096,4096,4096,238.319034576,87.957763672,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v7,main,3,4096,4096,4096,264.881591797,87.611837387,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,extra,extra,128,128,64,4.205439985,3.35552007,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,extra,extra,256,384,192,4.941760004,3.535040021,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,extra,extra,128,18944,128,4.707199931,3.494719863,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,extra,extra,128,19072,64,6.597759724,3.931519985,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,extra,extra,2048,1536,192,8.184000254,4.525440037,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,extra,extra,1536,2048,320,9.402880073,5.060480237,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,extra,extra,4096,4096,128,21.727039814,10.280640125,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,extra,extra,4096,4096,320,27.242560387,12.996159792,cutlass_exact,../yc-dev-32_20261221_1548_v8/runs.log
+D,v8 原版,smoke,1,4096,4096,256,25.755200386,11.978240013,cutlass_exact,../yc-dev-32_20261221_1548_v8/build_smoke.log
+E,v8 原版,main,1,4096,4096,64,19.370559454,9.099519849,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,1,4096,4096,64,19.227199554,9.09183979,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,1,4096,4096,192,23.858880997,11.232639551,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,1,4096,4096,192,23.634560108,11.235519648,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,1,4096,4096,256,25.768640041,11.99712038,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,1,4096,4096,256,25.68543911,11.997439861,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,1,4096,4096,4096,235.400009155,89.529600143,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,1,4096,4096,4096,232.921924591,89.631681442,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,2,4096,4096,64,19.236479998,9.095360041,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,2,4096,4096,64,19.368640184,9.096639752,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,2,4096,4096,192,23.64000082,11.247359514,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,2,4096,4096,192,23.861119747,11.236159801,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,2,4096,4096,256,25.684161186,11.998080015,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,2,4096,4096,256,25.750720501,11.992319822,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,2,4096,4096,4096,233.499526978,89.613437653,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,2,4096,4096,4096,234.83007431,89.616003036,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,3,4096,4096,64,19.368319511,9.097279906,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,3,4096,4096,64,19.230400324,9.095680118,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,3,4096,4096,192,23.859839439,11.234879494,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,3,4096,4096,192,23.653120995,11.233919859,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,3,4096,4096,256,25.75040102,12.001600266,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,3,4096,4096,256,25.678720474,12.001919746,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,3,4096,4096,4096,235.159358978,89.623355865,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,3,4096,4096,4096,233.526077271,89.511041641,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,4,4096,4096,64,19.232319593,9.089279771,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,4,4096,4096,64,19.369599819,9.08896029,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,4,4096,4096,192,23.643519878,11.231039762,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,4,4096,4096,192,23.855040073,11.234879494,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,4,4096,4096,256,25.675840378,11.992319822,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,4,4096,4096,256,25.749440193,11.992640495,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,4,4096,4096,4096,233.126087189,89.628477097,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,4,4096,4096,4096,235.117435455,89.668483734,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,5,4096,4096,64,19.368319511,9.088640213,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,5,4096,4096,64,19.226880074,9.086719751,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,5,4096,4096,192,23.863039017,11.242560148,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,5,4096,4096,192,23.643839359,11.232960224,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,5,4096,4096,256,25.761599541,11.994559765,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,5,4096,4096,256,25.669438839,12.000000477,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,5,4096,4096,4096,235.418872833,89.681282043,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,5,4096,4096,4096,233.21472168,89.616317749,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,6,4096,4096,64,19.226880074,9.091519713,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,6,4096,4096,64,19.368000031,9.088640213,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,6,4096,4096,192,23.645119667,11.236159801,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,6,4096,4096,192,23.872001171,11.241600513,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,6,4096,4096,256,25.690560341,12.003840208,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,6,4096,4096,256,25.750079155,11.993279457,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,main,6,4096,4096,4096,233.475837708,89.676799774,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 原版,main,6,4096,4096,4096,235.19903183,89.757757187,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,extra,extra,128,128,64,4.029119909,3.115200102,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,extra,extra,256,384,192,4.698880017,3.405439854,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,extra,extra,128,18944,128,4.625279903,3.513599932,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,extra,extra,128,19072,64,6.434559822,3.917439878,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,extra,extra,2048,1536,192,8.131520152,4.537920058,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,extra,extra,1536,2048,320,9.50240016,5.042240024,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,extra,extra,4096,4096,128,21.507840157,10.252159834,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,extra,extra,4096,4096,320,27.614719868,13.012479544,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/runs.log
+E,v8 去栈帧,smoke,1,4096,4096,256,25.686399937,11.993919611,cutlass_exact,../yc-dev-32_20261221_1556_v8_stack/build.log
+F,v8 去栈帧,main,1,4096,4096,64,19.232640266,9.101120234,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,1,4096,4096,64,17.690559626,9.092159867,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,1,4096,4096,192,23.625919819,11.220480204,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,1,4096,4096,192,21.452798843,11.218240261,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,1,4096,4096,256,25.661120415,11.992319822,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,1,4096,4096,256,23.371520042,11.994240284,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,1,4096,4096,4096,233.353919983,90.10720253,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,1,4096,4096,4096,225.683517456,90.135040283,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,2,4096,4096,64,17.690559626,9.08640027,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,2,4096,4096,64,19.221760035,9.093440175,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,2,4096,4096,192,21.43584013,11.218559742,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,2,4096,4096,192,23.636479378,11.223679781,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,2,4096,4096,256,23.371839523,11.995520592,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,2,4096,4096,256,25.648319721,11.994559765,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,2,4096,4096,4096,225.012168884,90.021438599,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,2,4096,4096,4096,234.317760468,90.02207756,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,3,4096,4096,64,19.219199419,9.088640213,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,3,4096,4096,64,17.683199644,9.099839926,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,3,4096,4096,192,23.624639511,11.221120358,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,3,4096,4096,192,21.441600323,11.225600243,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,3,4096,4096,256,25.654079914,11.999679804,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,3,4096,4096,256,23.376960754,11.99360013,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,3,4096,4096,4096,233.722248077,90.090560913,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,3,4096,4096,4096,224.933757782,90.031681061,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,4,4096,4096,64,17.68928051,9.092479944,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,4,4096,4096,64,19.227199554,9.088000059,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,4,4096,4096,192,21.436159611,11.217279434,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,4,4096,4096,192,23.623681068,11.22527957,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,4,4096,4096,256,23.375999928,11.989439726,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,4,4096,4096,256,25.668160915,12.001279593,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,4,4096,4096,4096,225.131835938,90.176000595,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,4,4096,4096,4096,234.048957825,90.07519722,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,5,4096,4096,64,19.218239784,9.096959829,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,5,4096,4096,64,17.694400549,9.102399945,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,5,4096,4096,192,23.623681068,11.224000454,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,5,4096,4096,192,21.439039707,11.216640472,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,5,4096,4096,256,25.655040741,11.997439861,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,5,4096,4096,256,23.377919197,11.995520592,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,5,4096,4096,4096,234.31968689,90.090560913,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,5,4096,4096,4096,225.23935318,90.171518326,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,6,4096,4096,64,17.700480223,9.096320271,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,6,4096,4096,64,19.226560593,9.096639752,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,6,4096,4096,192,21.430079937,11.2233603,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,6,4096,4096,192,23.626561165,11.22527957,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,6,4096,4096,256,23.377280235,11.998399496,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,6,4096,4096,256,25.662400723,11.995840073,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,main,6,4096,4096,4096,225.418567657,90.047359467,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v8 去栈帧,main,6,4096,4096,4096,232.900485992,90.068798065,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,extra,extra,128,128,64,3.972479999,3.12063992,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,extra,extra,256,384,192,4.606719911,3.40959996,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,extra,extra,128,18944,128,4.558399916,3.505919874,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,extra,extra,128,19072,64,6.153920293,3.92479986,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,extra,extra,2048,1536,192,7.392960191,4.548799992,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,extra,extra,1536,2048,320,8.640000224,5.042560101,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,extra,extra,4096,4096,128,19.761919975,10.255359411,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,extra,extra,4096,4096,320,25.05120039,13.007999659,cutlass_exact,../yc-dev-32_20261221_1608_v9/runs.log
+F,v9 S2 T1,smoke,1,4096,4096,256,23.373119831,11.996480227,cutlass_exact,../yc-dev-32_20261221_1608_v9/build.log
+G,v9 S2 T1,main,1,4096,4096,64,17.690880299,9.111679792,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,1,4096,4096,64,17.683199644,9.115200043,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,1,4096,4096,64,16.218559742,9.117119908,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,1,4096,4096,64,16.537599564,9.122880101,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,1,4096,4096,64,16.801919937,9.117439985,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,1,4096,4096,192,21.472640038,11.264640093,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,1,4096,4096,192,21.506240368,11.263040304,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,1,4096,4096,192,17.120640278,11.266880035,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,1,4096,4096,192,18.16576004,11.263359785,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,1,4096,4096,192,18.616640568,11.270400286,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,1,4096,4096,256,23.375680447,11.979199648,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,1,4096,4096,256,23.189120293,11.976640224,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,1,4096,4096,256,17.764799595,11.98112011,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,1,4096,4096,256,18.642560244,11.976319551,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,1,4096,4096,256,19.578239918,11.972800493,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,1,4096,4096,4096,217.736968994,87.76512146,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,1,4096,4096,4096,156.512641907,88.009281158,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,1,4096,4096,4096,130.966720581,87.591676712,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,1,4096,4096,4096,131.943998337,87.856321335,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,1,4096,4096,4096,126.769275665,87.706241608,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,2,4096,4096,64,16.800320148,9.122560024,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,2,4096,4096,64,16.546239853,9.117439985,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,2,4096,4096,64,16.227840185,9.114559889,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,2,4096,4096,64,17.68928051,9.119359851,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,2,4096,4096,64,17.68576026,9.125760198,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,2,4096,4096,192,18.618240356,11.267199516,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,2,4096,4096,192,18.16576004,11.26431942,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,2,4096,4096,192,17.126079798,11.258560419,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,2,4096,4096,192,21.512639523,11.263680458,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,2,4096,4096,192,21.472640038,11.263359785,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,2,4096,4096,256,19.590719938,11.974719763,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,2,4096,4096,256,18.636800051,11.980160475,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,2,4096,4096,256,17.755839825,11.965759993,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,2,4096,4096,256,23.183999062,11.975359917,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,2,4096,4096,256,23.380160332,11.979839802,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,2,4096,4096,4096,133.402881622,87.775678635,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,2,4096,4096,4096,130.391683578,87.839679718,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,2,4096,4096,4096,132.749757767,87.664957047,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,2,4096,4096,4096,154.891843796,87.729282379,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,2,4096,4096,4096,215.728645325,87.875204086,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,3,4096,4096,64,16.212480068,9.1129601,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,3,4096,4096,64,16.538239717,9.12800014,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,3,4096,4096,64,16.883519888,9.126399755,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,3,4096,4096,64,17.692799568,9.120960236,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,3,4096,4096,64,17.68576026,9.124159813,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,3,4096,4096,192,17.121280432,11.26240015,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,3,4096,4096,192,18.157759905,11.258560419,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,3,4096,4096,192,18.631680012,11.265280247,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,3,4096,4096,192,21.474881172,11.266239882,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,3,4096,4096,192,21.512959003,11.261119843,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,3,4096,4096,256,17.766400576,11.973760128,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,3,4096,4096,256,18.643519878,11.973439455,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,3,4096,4096,256,19.590400457,11.981760263,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,3,4096,4096,256,23.377919197,11.981760263,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,3,4096,4096,256,23.191359043,11.975359917,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,3,4096,4096,4096,132.583675385,87.767677307,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,3,4096,4096,4096,129.394884109,87.754878998,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,3,4096,4096,4096,131.052799225,87.712640762,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,3,4096,4096,4096,217.212162018,87.770242691,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,3,4096,4096,4096,155.345602036,87.598075867,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,4,4096,4096,64,17.694079876,9.112640023,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,4,4096,4096,64,17.678719759,9.117760062,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,4,4096,4096,64,16.800639629,9.114879966,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,4,4096,4096,64,16.530239582,9.124159813,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,4,4096,4096,64,16.222079992,9.120320082,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,4,4096,4096,192,21.512959003,11.260160208,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,4,4096,4096,192,21.472001076,11.262079477,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,4,4096,4096,192,18.627519608,11.263680458,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,4,4096,4096,192,18.166079521,11.26431942,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,4,4096,4096,192,17.131839991,11.259839535,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,4,4096,4096,256,23.18144083,11.973119974,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,4,4096,4096,256,23.382079601,11.978880167,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,4,4096,4096,256,19.591360092,11.97247982,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,4,4096,4096,256,18.645759821,11.973439455,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,4,4096,4096,256,17.767679691,11.97247982,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,4,4096,4096,4096,154.162559509,87.73856163,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,4,4096,4096,4096,217.347831726,87.864961624,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,4,4096,4096,4096,126.311359406,88.078079224,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,4,4096,4096,4096,127.142400742,87.688322067,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,4,4096,4096,4096,129.845123291,87.933759689,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,5,4096,4096,64,16.799039841,9.111679792,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,5,4096,4096,64,17.690559626,9.112640023,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,5,4096,4096,64,17.690559626,9.113600254,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,5,4096,4096,64,16.216000319,9.12191987,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,5,4096,4096,64,16.537599564,9.116799831,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,5,4096,4096,192,18.627840281,11.263680458,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,5,4096,4096,192,21.472959518,11.255999804,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,5,4096,4096,192,21.512000561,11.26431942,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,5,4096,4096,192,17.125120163,11.260160208,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,5,4096,4096,192,18.167359829,11.262719631,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,5,4096,4096,256,19.585920572,11.977920532,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,5,4096,4096,256,23.380479813,11.971199512,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,5,4096,4096,256,23.187839985,11.978240013,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,5,4096,4096,256,17.764159441,11.982079744,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,5,4096,4096,256,18.644479513,11.988480091,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,5,4096,4096,4096,132.815036774,87.879037857,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,5,4096,4096,4096,220.095043182,87.847995758,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,5,4096,4096,4096,156.760959625,87.822723389,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,5,4096,4096,4096,133.525762558,87.745923996,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,5,4096,4096,4096,129.588479996,87.728643417,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,6,4096,4096,64,16.535680294,9.125760198,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,6,4096,4096,64,16.232000589,9.114239812,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,6,4096,4096,64,17.686400414,9.127680063,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,6,4096,4096,64,17.672959566,9.118400216,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,6,4096,4096,64,16.807999611,9.12447989,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,6,4096,4096,192,18.172479868,11.266239882,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,6,4096,4096,192,17.127679586,11.260800362,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,6,4096,4096,192,21.508479118,11.263680458,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,6,4096,4096,192,21.472320557,11.270719767,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,6,4096,4096,192,18.62432003,11.263040304,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,6,4096,4096,256,18.64896059,11.973119974,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,6,4096,4096,256,17.761600018,11.975359917,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,6,4096,4096,256,23.191039562,11.985919476,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,6,4096,4096,256,23.378241062,11.977920532,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,6,4096,4096,256,19.587839842,11.973439455,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,main,6,4096,4096,4096,127.988481522,87.876796722,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,main,6,4096,4096,4096,131.765117645,87.776641846,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,main,6,4096,4096,4096,155.123195648,87.739515305,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,main,6,4096,4096,4096,217.67583847,87.792959213,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,main,6,4096,4096,4096,131.730241776,87.671356201,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,extra,extra,128,128,64,4.103040099,3.242880106,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,extra,extra,256,384,192,4.702079892,3.538559973,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,extra,extra,128,18944,128,4.58175987,3.497599959,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,extra,extra,128,19072,64,6.131200194,3.925440013,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,extra,extra,2048,1536,192,6.796159744,4.525440037,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,extra,extra,1536,2048,320,7.495679855,5.048320293,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,extra,extra,4096,4096,128,16.7740798,10.282880068,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,extra,extra,4096,4096,320,18.212159872,13.005119562,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,extra,extra,128,128,64,4.094719887,3.249599934,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,extra,extra,256,384,192,4.700799882,3.543039858,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,extra,extra,128,18944,128,4.544959962,3.500159979,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,extra,extra,128,19072,64,6.256639957,3.926399946,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,extra,extra,2048,1536,192,7.402880192,4.522559941,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,extra,extra,1536,2048,320,8.669760227,5.059520006,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,extra,extra,4096,4096,128,19.799040556,10.280640125,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S2 T1,extra,extra,4096,4096,320,25.073919296,12.991679907,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,extra,extra,128,128,64,4.118719995,3.243519962,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,extra,extra,256,384,192,4.710719883,3.529280126,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,extra,extra,128,18944,128,4.575360119,3.49375993,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,extra,extra,128,19072,64,6.272320151,3.936319947,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,extra,extra,2048,1536,192,7.244160175,4.536640048,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,extra,extra,1536,2048,320,8.457279801,5.06016016,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,extra,extra,4096,4096,128,19.611519575,10.27968049,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S3 T1,extra,extra,4096,4096,320,25.154879093,13.001279831,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,extra,extra,128,128,64,4.127359986,3.247359991,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,extra,extra,256,384,192,4.734399915,3.537920117,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,extra,extra,128,18944,128,4.600000083,3.512960076,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,extra,extra,128,19072,64,6.162239909,3.931519985,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,extra,extra,2048,1536,192,6.94239974,4.527359903,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,extra,extra,1536,2048,320,7.676159739,5.049600005,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,extra,extra,4096,4096,128,17.436159849,10.288319588,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S5 T1,extra,extra,4096,4096,320,18.695679903,13.002560139,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,extra,extra,128,128,64,4.127359986,3.249920011,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,extra,extra,256,384,192,4.72864002,3.533439934,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,extra,extra,128,18944,128,4.599680007,3.501119912,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,extra,extra,128,19072,64,6.183999777,3.928000033,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,extra,extra,2048,1536,192,7.012159824,4.528000057,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,extra,extra,1536,2048,320,7.649279833,5.047360063,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,extra,extra,4096,4096,128,17.70720005,10.27968049,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S6 T1,extra,extra,4096,4096,320,20.4428792,13.008320332,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/runs.log
+G,v9 S4 T1,smoke,1,4096,4096,256,17.762880325,11.971199512,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/build.log
+G,v9 S2 T1,smoke,1,4096,4096,256,23.375999928,11.976319551,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/build.log
+G,v9 S3 T1,smoke,1,4096,4096,256,23.190720081,11.976319551,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/build.log
+G,v9 S5 T1,smoke,1,4096,4096,256,18.644800186,11.977280378,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/build.log
+G,v9 S6 T1,smoke,1,4096,4096,256,19.594559669,11.975359917,cutlass_exact,../yc-dev-32_20261221_1614_v9_pipeline/build.log
+H,v10 S4 T2,main,1,4096,4096,64,16.154880524,9.116160274,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,1,4096,4096,64,15.925760269,9.110080004,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,1,4096,4096,192,17.098879814,11.238399744,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,1,4096,4096,192,17.061439753,11.231360435,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,1,4096,4096,256,17.680640221,11.984959841,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,1,4096,4096,256,17.556480169,11.99903965,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,1,4096,4096,4096,126.950721741,88.124475479,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,1,4096,4096,4096,129.087677002,88.045120239,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,2,4096,4096,64,15.9296,9.111999869,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,2,4096,4096,64,16.158080101,9.103680253,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,2,4096,4096,192,17.058880329,11.230720282,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,2,4096,4096,192,17.100160122,11.233600378,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,2,4096,4096,256,17.546880245,11.998720169,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,2,4096,4096,256,17.671040297,12.005759478,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,2,4096,4096,4096,131.429758072,88.122882843,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,2,4096,4096,4096,131.458559036,88.019838333,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,3,4096,4096,64,16.169600487,9.104319811,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,3,4096,4096,64,15.934720039,9.107199907,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,3,4096,4096,192,17.103359699,11.240639687,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,3,4096,4096,192,17.068799734,11.234879494,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,3,4096,4096,256,17.666560411,11.991679668,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,3,4096,4096,256,17.558720112,11.99712038,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,3,4096,4096,4096,134.769277573,88.079996109,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,3,4096,4096,4096,129.102401733,88.225917816,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,4,4096,4096,64,15.924799442,9.110080004,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,4,4096,4096,64,16.158720255,9.10687983,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,4,4096,4096,192,17.064960003,11.239680052,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,4,4096,4096,192,17.111999989,11.24127984,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,4,4096,4096,256,17.552319765,12.012799978,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,4,4096,4096,256,17.68255949,11.999679804,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,4,4096,4096,4096,132.848958969,88.144321442,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,4,4096,4096,4096,129.286718369,88.15615654,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,5,4096,4096,64,16.168960333,9.106240273,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,5,4096,4096,64,15.923520327,9.110400081,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,5,4096,4096,192,17.102400064,11.238399744,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,5,4096,4096,192,17.055039406,11.245759726,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,5,4096,4096,256,17.6681602,11.998720169,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,5,4096,4096,256,17.56000042,12.002880573,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,5,4096,4096,4096,128.447675705,88.288640976,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,5,4096,4096,4096,132.82336235,88.149442673,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,6,4096,4096,64,15.925760269,9.106559753,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,6,4096,4096,64,16.162559986,9.112319946,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,6,4096,4096,192,17.072639465,11.235840321,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,6,4096,4096,192,17.09471941,11.240320206,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,6,4096,4096,256,17.562880516,11.997439861,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,6,4096,4096,256,17.675839663,12.001600266,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,main,6,4096,4096,4096,131.260795593,88.05024147,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,main,6,4096,4096,4096,129.593601227,88.282241821,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,extra,extra,128,128,64,4.129279852,3.239679933,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,extra,extra,256,384,192,4.74496007,3.550400138,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,extra,extra,128,18944,128,4.603520036,3.500159979,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,extra,extra,128,19072,64,6.165120006,3.920960128,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,extra,extra,2048,1536,192,6.85280025,4.542079866,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,extra,extra,1536,2048,320,7.538560033,5.053759813,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,extra,extra,4096,4096,128,16.642559767,10.274239779,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,extra,extra,4096,4096,320,18.232959509,13.013440371,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,extra,extra,128,128,64,4.129279852,3.24000001,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,extra,extra,256,384,192,4.761919975,3.553279936,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,extra,extra,128,18944,128,4.618239999,3.511039913,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,extra,extra,128,19072,64,6.17824018,3.932479918,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,extra,extra,2048,1536,192,6.856639981,4.545600116,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,extra,extra,1536,2048,320,7.559040189,5.046399832,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,extra,extra,4096,4096,128,16.395839453,10.271680355,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T4,extra,extra,4096,4096,320,18.2188797,13.010879755,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/runs.log
+H,v10 S4 T2,smoke,1,4096,4096,256,17.674880028,11.993279457,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/build.log
+H,v10 S4 T4,smoke,1,4096,4096,256,17.551039457,11.994559765,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/build.log
+I,v10 S4 T4,repeat,1,4096,4096,4096,135.789117813,88.143997192,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,1,4096,4096,4096,131.495361328,88.190717697,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,2,4096,4096,4096,129.566717148,88.16576004,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,2,4096,4096,4096,130.679998398,88.061761856,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,3,4096,4096,4096,129.771842957,88.248643875,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,3,4096,4096,4096,129.023675919,88.217916489,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,4,4096,4096,4096,134.919681549,88.117761612,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,4,4096,4096,4096,132.683839798,88.077440262,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,5,4096,4096,4096,136.164159775,88.18271637,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,5,4096,4096,4096,130.201597214,88.004798889,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,6,4096,4096,4096,134.097919464,88.209276199,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,6,4096,4096,4096,133.87295723,88.151035309,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,7,4096,4096,4096,132.546243668,88.21056366,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,7,4096,4096,4096,129.041919708,88.127679825,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,8,4096,4096,4096,132.317762375,88.041915894,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,8,4096,4096,4096,134.175682068,88.041276932,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,9,4096,4096,4096,129.239683151,88.158082962,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,9,4096,4096,4096,129.207038879,88.021440506,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,10,4096,4096,4096,133.648004532,88.162555695,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,10,4096,4096,4096,131.152000427,88.211202621,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,11,4096,4096,4096,130.86400032,88.126716614,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,11,4096,4096,4096,134.459524155,88.175678253,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T2,repeat,12,4096,4096,4096,132.543678284,88.143043518,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log
+I,v10 S4 T4,repeat,12,4096,4096,4096,130.958404541,88.064956665,cutlass_exact,../yc-dev-32_20261221_1701_v10_tmem/k4096_extra.log

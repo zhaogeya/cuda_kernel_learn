@@ -1,0 +1,32 @@
+ecs-bat3-1218-002
+0
+2026-12-21T09:38:33+00:00
+index, uuid, name, memory.used [MiB], utilization.gpu [%], driver_version
+0, GPU-3eafce58-3bda-810c-2368-f52127734d4d, NVIDIA B300 SXM6 AC, 0 MiB, 0 %, 580.95.05
+1, GPU-3b0fbb27-bc94-3d99-3d66-a2d4d1d5c1cb, NVIDIA B300 SXM6 AC, 0 MiB, 0 %, 580.95.05
+2, GPU-e57aed29-e583-3fbc-4813-66898a896a50, NVIDIA B300 SXM6 AC, 0 MiB, 0 %, 580.95.05
+3, GPU-c925f47a-e5c8-6506-a295-23745c607c7c, NVIDIA B300 SXM6 AC, 0 MiB, 0 %, 580.95.05
+4, GPU-6ea98889-d144-7e6f-d528-6f51e42d8ba8, NVIDIA B300 SXM6 AC, 0 MiB, 0 %, 580.95.05
+5, GPU-0ff96cde-1fd7-c2eb-8cdf-5d825364a393, NVIDIA B300 SXM6 AC, 0 MiB, 0 %, 580.95.05
+6, GPU-19dba253-0c6e-0693-61cd-4366ee9ff721, NVIDIA B300 SXM6 AC, 0 MiB, 0 %, 580.95.05
+7, GPU-81e556c1-beef-ce65-748d-d9ea1e01b19c, NVIDIA B300 SXM6 AC, 0 MiB, 0 %, 580.95.05
+gpu_uuid, pid, used_gpu_memory [MiB]
+RmProfilingAdminOnly: 1
+/usr/bin/python3
+/opt/nvidia/nvlsm
+/usr/local/cuda
+/usr/local/cuda-13.0
+/usr/local/cuda-13.0/bin/ncu
+/usr/local/cuda/bin/ncu
+-rwxr-xr-x 1 root root 2699 Nov 23 06:46 /usr/local/cuda/bin/ncu
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.3.1.0 (build 36398880) (public-release)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme2n1p1  1.7T   35G  1.7T   3% /
+tmpfs           2.0T  208K  2.0T   1% /dev/shm

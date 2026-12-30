@@ -1,0 +1,14 @@
+{
+    "files.associations": {
+        "*.cu": "cuda-cpp",
+        "*.cuh": "cuda-cpp"
+    },
+    "C_Cpp.errorSquiggles": "enabled",
+    "C_Cpp.default.defines": [
+        "__device__=",
+        "__global__=",
+        "__host__=",
+        "__shared__=",
+        "__forceinline__=inline"
+    ]
+}

@@ -1,0 +1,14 @@
+gemm_v11.cu: OK
+bench_v11.cu: OK
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN44_GLOBAL__N__008a003e_11_gemm_v11_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN44_GLOBAL__N__008a003e_11_gemm_v11_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 58.490 ms
+STS.128 16
+STS.64 0
+STS.U16 0
+LDL 0
+STL 0
+BUILD_OK

@@ -1,0 +1,101 @@
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+gemm_v16.cu: OK
+v16_p4t4.cu: OK
+v16_p6.cu: OK
+v16_p6t4.cu: OK
+bench_v16.cu: OK
+build.sh: OK
+run.sh: OK
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+name, uuid, memory.used [MiB], utilization.gpu [%], temperature.gpu, clocks.current.sm [MHz], driver_version
+NVIDIA B300 SXM6 AC, GPU-9d02ca84-0d63-200e-a3c8-1d1edd36b356, 0 MiB, 0 %, 28, 120 MHz, 580.95.05
+NVIDIA B300 SXM6 AC
+BUILD P4
+gemm_v16.cu(236): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+gemm_v16.cu(54): warning #177-D: function "<unnamed>::load_tmem" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void load_tmem(uint32_t t_mem, uint32_t (&row)[kBlockN]){
+                                                                             ^
+
+gemm_v16.cu(174): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN44_GLOBAL__N__237e70ed_11_gemm_v16_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN44_GLOBAL__N__237e70ed_11_gemm_v16_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 55.944 ms
+BUILD P6
+v16_p6.cu(236): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+v16_p6.cu(54): warning #177-D: function "<unnamed>::load_tmem" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void load_tmem(uint32_t t_mem, uint32_t (&row)[kBlockN]){
+                                                                             ^
+
+v16_p6.cu(174): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN41_GLOBAL__N__e3aa14c5_9_v16_p6_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN41_GLOBAL__N__e3aa14c5_9_v16_p6_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 55.379 ms
+BUILD P4t4
+v16_p4t4.cu(236): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+v16_p4t4.cu(54): warning #177-D: function "<unnamed>::load_tmem" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void load_tmem(uint32_t t_mem, uint32_t (&row)[kBlockN]){
+                                                                             ^
+
+v16_p4t4.cu(174): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN44_GLOBAL__N__8a693bdf_11_v16_p4t4_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN44_GLOBAL__N__8a693bdf_11_v16_p4t4_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 55.600 ms
+BUILD P6t4
+v16_p6t4.cu(236): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+v16_p6t4.cu(54): warning #177-D: function "<unnamed>::load_tmem" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void load_tmem(uint32_t t_mem, uint32_t (&row)[kBlockN]){
+                                                                             ^
+
+v16_p6t4.cu(174): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c7a19ad4_11_v16_p6t4_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN44_GLOBAL__N__c7a19ad4_11_v16_p6t4_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 53.957 ms
+BUILD_OK

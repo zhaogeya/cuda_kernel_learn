@@ -1,0 +1,49 @@
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+gemm_v15.cu: OK
+v15_p6.cu: OK
+bench_v15.cu: OK
+build.sh: OK
+run.sh: OK
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+name, uuid, memory.used [MiB], utilization.gpu [%], temperature.gpu, clocks.current.sm [MHz], driver_version
+NVIDIA B300 SXM6 AC, GPU-909907f7-2712-b5dd-42b5-4306cc90b53d, 0 MiB, 0 %, 29, 120 MHz, 580.95.05
+NVIDIA B300 SXM6 AC
+BUILD P4
+gemm_v15.cu(224): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+gemm_v15.cu(162): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN44_GLOBAL__N__65b04129_11_gemm_v15_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN44_GLOBAL__N__65b04129_11_gemm_v15_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 147 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 67.411 ms
+BUILD P6
+v15_p6.cu(224): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+v15_p6.cu(162): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN41_GLOBAL__N__11f4937f_9_v15_p6_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN41_GLOBAL__N__11f4937f_9_v15_p6_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 147 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 60.265 ms
+BUILD_OK

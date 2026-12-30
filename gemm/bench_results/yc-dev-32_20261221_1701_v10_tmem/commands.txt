@@ -1,0 +1,78 @@
+# CUDA 13.0.88, CUTLASS 0b55a2f691d69981583568fd9eb69687b1f0de8a
+# Place gemm/ (v10, bench_gemm.cu and sha256.txt at its original path) and CUTLASS include/ and tools/util/include/ in /tmp/v10-tmem-22146c.
+set -eo pipefail
+cd /tmp/v10-tmem-22146c
+sha256sum -c gemm/bench_results/yc-dev-32_20261221_1701_v10_tmem/sha256.txt
+nv=/usr/local/cuda/bin/nvcc
+"$nv" --version
+nvidia-smi --query-gpu=name,uuid,driver_version,memory.used,utilization.gpu --format=csv
+flags=(-O3 -std=c++17 -gencode=arch=compute_103a,code=sm_103a --expt-relaxed-constexpr -Xptxas=-v)
+for p in 2 4; do
+ echo "BUILD p$p"
+ sed "s/Tm_Pipeline = 2;/Tm_Pipeline = $p;/" gemm/gemm_v10.cu > "p$p.cu"
+ sha256sum "p$p.cu"
+ "$nv" "${flags[@]}" -Dlaunch_gemm_v10=launch_candidate -c "p$p.cu" -o "p$p.o"
+ /usr/local/cuda/bin/cuobjdump --dump-sass "p$p.o" > "p$p.sass"
+ for op in LDL STL; do echo "$op"; grep -cw "$op" "p$p.sass" || true; done
+done
+echo 'BUILD CUTLASS 4.8.0'
+"$nv" "${flags[@]}" -Iinclude -Itools/util/include -c gemm/bench_gemm.cu -o bench.o > build_cutlass.log 2>&1 || { tail -40 build_cutlass.log; exit 1; }
+for v in p2 p4; do "$nv" "${flags[@]}" "$v.o" bench.o -L/usr/local/cuda/lib64/stubs -lcuda -o "$v"; done
+for v in p2 p4; do
+ echo "SMOKE $v"
+ timeout -k 5 40 stdbuf -oL ./$v 4096 4096 256 10 100 5 || echo "SMOKE_FAILED $v $?"
+done
+
+set -eu
+cd /tmp/v10-tmem-22146c
+nvidia-smi --query-gpu=name,uuid,temperature.gpu,power.draw,clocks.sm,utilization.gpu,memory.used --format=csv
+one(){
+  echo "CASE $1 $2 $3 $4 $5 10 100 5"
+  rc=0
+  timeout -k 3 35 stdbuf -oL ./$2 "$3" "$4" "$5" 10 100 5 || rc=$?
+  echo "EXIT $rc"
+  if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
+}
+for rep in 1 2 3 4 5 6; do
+ case "$rep" in
+ 1|3|5) order="p2 p4";;
+ 2|4|6) order="p4 p2";;
+ esac
+ for depth in 64 192 256 4096; do
+  for ver in $order; do
+   one "$rep" "$ver" 4096 4096 "$depth"
+  done
+ done
+done
+for v in p2 p4; do
+ one extra "$v" 128 128 64
+ one extra "$v" 256 384 192
+ one extra "$v" 128 18944 128
+ one extra "$v" 128 19072 64
+ one extra "$v" 2048 1536 192
+ one extra "$v" 1536 2048 320
+ one extra "$v" 4096 4096 128
+ one extra "$v" 4096 4096 320
+done
+nvidia-smi --query-gpu=name,uuid,temperature.gpu,power.draw,clocks.sm,utilization.gpu,memory.used --format=csv
+echo TESTS_COMPLETE
+
+
+# K=4096, separate 12-pair repeat
+set -eu
+cd /tmp/v10-tmem-22146c
+nvidia-smi --query-gpu=name,uuid,temperature.gpu,power.draw,clocks.sm,utilization.gpu,memory.used --format=csv
+one(){
+  echo "CASE $1 $2 $3 $4 $5 10 100 5"
+  rc=0
+  timeout -k 3 35 stdbuf -oL ./$2 "$3" "$4" "$5" 10 100 5 || rc=$?
+  echo "EXIT $rc"
+  if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
+}
+for rep in 1 2 3 4 5 6 7 8 9 10 11 12; do
+ if (( rep % 2 )); then order="p4 p2"; else order="p2 p4"; fi
+ for ver in $order; do one "$rep" "$ver" 4096 4096 4096; done
+done
+nvidia-smi --query-gpu=name,uuid,temperature.gpu,power.draw,clocks.sm,utilization.gpu,memory.used --format=csv
+echo TESTS_COMPLETE
+

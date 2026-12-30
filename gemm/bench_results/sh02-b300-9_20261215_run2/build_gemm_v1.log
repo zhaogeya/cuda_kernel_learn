@@ -1,0 +1,21 @@
+$ /usr/local/cuda/bin/nvcc -O3 -std=c++17 -gencode=arch=compute_103a,code=sm_103a --expt-relaxed-constexpr -Xptxas=-v -Dlaunch_gemm_v1=launch_candidate /tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v1.cu /tmp/gemm-v6-bench-1215-9f37/run2/bench_gemm.o -lcuda -o /tmp/gemm-v6-bench-1215-9f37/run2/gemm_v1
+/tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v1.cu(108): warning #177-D: variable "bidx" was declared but never referenced
+          std::uint32_t bidx = blockIdx.x;
+                        ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v1.cu(109): warning #177-D: variable "bidy" was declared but never referenced
+          std::uint32_t bidy = blockIdx.y;
+                        ^
+
+/tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v1.cu(112): warning #177-D: variable "lane" was declared but never referenced
+          std::uint32_t lane = tid % kWarpSize;
+                        ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__39209b9a_10_gemm_v1_cu_8c93cde87gemm_v1EPK6__halfS2_PS0_i' for 'sm_103a'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__39209b9a_10_gemm_v1_cu_8c93cde87gemm_v1EPK6__halfS2_PS0_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 134 registers, used 1 barriers, 32780 bytes smem
+ptxas info    : Compile time = 45.129 ms

@@ -1,0 +1,2 @@
+NAME                       READY   STATUS    RESTARTS   AGE   IP             NODE                  NOMINATED NODE   READINESS GATES
+v13-p6-t4-1223-2020-2df3   1/1     Running   0          2s    172.20.79.54   host-10-119-128-177   <none>           <none>

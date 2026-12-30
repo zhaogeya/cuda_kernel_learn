@@ -1,0 +1,21 @@
+$ /usr/local/cuda/bin/nvcc -O3 -std=c++17 -gencode=arch=compute_103a,code=sm_103a --expt-relaxed-constexpr -Xptxas=-v -Dlaunch_gemm_v4=launch_candidate /tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v4.cu /tmp/gemm-v6-bench-1215-9f37/run2/bench_gemm.o -lcuda -o /tmp/gemm-v6-bench-1215-9f37/run2/gemm_v4
+/tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v4.cu(105): warning #177-D: variable "lane" was declared but never referenced
+          uint32_t lane = tid % WarpSize;
+                   ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v4.cu(146): warning #177-D: variable "a_row" was declared but never referenced
+          const __half* a_row = a + (m_start + tid) * MmaK;
+                        ^
+
+/tmp/gemm-v6-bench-1215-9f37/gemm/gemm_v4.cu(147): warning #177-D: variable "b_row" was declared but never referenced
+          const __half* b_row = b + (n_start + tid) * MmaK;
+                        ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__0efe6ba8_10_gemm_v4_cu_8c93cde87gemm_v4EPK6__halfS2_PS0_iii14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__0efe6ba8_10_gemm_v4_cu_8c93cde87gemm_v4EPK6__halfS2_PS0_iii14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 32788 bytes smem
+ptxas info    : Compile time = 64.246 ms

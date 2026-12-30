@@ -1,0 +1,59 @@
+gemm_v13.cu: OK
+bench_v13.cu: OK
+build.sh: OK
+run.sh: OK
+BUILD P4
+    constexpr uint32_t Pipeline = 4;
+v13_p4.cu(209): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+v13_p4.cu(147): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN41_GLOBAL__N__017f4289_9_v13_p4_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN41_GLOBAL__N__017f4289_9_v13_p4_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 63.821 ms
+BUILD P5
+    constexpr uint32_t Pipeline = 5;
+v13_p5.cu(209): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+v13_p5.cu(147): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN41_GLOBAL__N__b9c325ec_9_v13_p5_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN41_GLOBAL__N__b9c325ec_9_v13_p5_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 60.124 ms
+BUILD P6
+    constexpr uint32_t Pipeline = 6;
+v13_p6.cu(209): warning #177-D: variable "lane" was declared but never referenced
+          const uint32_t lane = tid % WarpSize;
+                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+v13_p6.cu(147): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN41_GLOBAL__N__ab768a02_9_v13_p6_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN41_GLOBAL__N__ab768a02_9_v13_p6_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 61.327 ms
+BUILD_OK

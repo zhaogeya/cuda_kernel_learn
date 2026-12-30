@@ -1,0 +1,53 @@
+# CUDA 13.0.88, CUTLASS 0b55a2f691d69981583568fd9eb69687b1f0de8a
+# Place gemm/ and CUTLASS include/ and tools/util/include/ under /tmp/v9-0804da before building.
+set -eo pipefail
+cd /tmp/v9-0804da
+sha256sum -c gemm/bench_results/yc-dev-32_20261221_1608_v9/sha256.txt
+nv=/usr/local/cuda/bin/nvcc
+"$nv" --version
+nvidia-smi --query-gpu=name,uuid,driver_version,memory.used,utilization.gpu --format=csv
+flags=(-O3 -std=c++17 -gencode=arch=compute_103a,code=sm_103a --expt-relaxed-constexpr -Xptxas=-v)
+for v in v8 v9; do
+ echo "BUILD $v"
+ "$nv" "${flags[@]}" -Dlaunch_gemm_$v=launch_candidate -c "gemm/gemm_$v.cu" -o "$v.o"
+ /usr/local/cuda/bin/cuobjdump --dump-sass "$v.o" > "$v.sass"
+ wc -l "$v.sass"
+ for op in LDL STL; do echo "$op"; grep -cw "$op" "$v.sass" || true; done
+done
+echo 'BUILD CUTLASS 4.8.0'
+"$nv" "${flags[@]}" -Iinclude -Itools/util/include -c gemm/bench_gemm.cu -o bench.o > build_cutlass.log 2>&1 || { tail -40 build_cutlass.log; exit 1; }
+for v in v8 v9; do "$nv" "${flags[@]}" "$v.o" bench.o -L/usr/local/cuda/lib64/stubs -lcuda -o "$v"; done
+echo SMOKE_v9
+timeout -k 5 40 stdbuf -oL ./v9 4096 4096 256 10 100 5
+
+set -eu
+cd /tmp/v9-0804da
+nvidia-smi --query-gpu=name,uuid,temperature.gpu,power.draw,clocks.sm,utilization.gpu,memory.used --format=csv
+one(){
+  echo "CASE $1 $2 $3 $4 $5 10 100 5"
+  rc=0
+  timeout -k 3 35 stdbuf -oL ./$2 "$3" "$4" "$5" 10 100 5 || rc=$?
+  echo "EXIT $rc"
+  if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
+}
+for rep in 1 2 3 4 5 6; do
+ case "$rep" in
+ 1|3|5) order="v8 v9";;
+ 2|4|6) order="v9 v8";;
+ esac
+ for depth in 64 192 256 4096; do
+  for ver in $order; do
+   one "$rep" "$ver" 4096 4096 "$depth"
+  done
+ done
+done
+one extra v9 128 128 64
+one extra v9 256 384 192
+one extra v9 128 18944 128
+one extra v9 128 19072 64
+one extra v9 2048 1536 192
+one extra v9 1536 2048 320
+one extra v9 4096 4096 128
+one extra v9 4096 4096 320
+nvidia-smi --query-gpu=name,uuid,temperature.gpu,power.draw,clocks.sm,utilization.gpu,memory.used --format=csv
+echo TESTS_COMPLETE

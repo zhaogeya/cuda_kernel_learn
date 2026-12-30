@@ -1,0 +1,2 @@
+NAME                      READY   STATUS    RESTARTS   AGE   IP             NODE                  NOMINATED NODE   READINESS GATES
+p6-waits-1223-2010-87da   1/1     Running   0          3s    172.20.79.27   host-10-119-128-177   <none>           <none>

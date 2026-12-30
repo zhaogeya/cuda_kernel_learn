@@ -1,0 +1,85 @@
+gemm/gemm_v9.cu: OK
+gemm/bench_gemm.cu: OK
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+name, uuid, driver_version, memory.used [MiB], utilization.gpu [%]
+NVIDIA B300 SXM6 AC, GPU-657b7548-0b27-8321-2f7e-e7d44aefa3c0, 580.95.05, 0 MiB, 0 %
+BUILD p2
+0804da09702a863c714f778060143da983a4a60edd2e73cce8969e49464e6007  p2.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN37_GLOBAL__N__89eab6b0_5_p2_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN37_GLOBAL__N__89eab6b0_5_p2_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 137 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 78.765 ms
+LDL
+0
+STL
+0
+BUILD p3
+54f30677da780e177ce8d1ac18a226f8b052598ba635ce1c71eacf9ea63f1a79  p3.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN37_GLOBAL__N__3156d1d5_5_p3_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN37_GLOBAL__N__3156d1d5_5_p3_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 137 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 79.768 ms
+LDL
+0
+STL
+0
+BUILD p4
+f28ff61d4ade7932eaabcd35d70ea6d25ef127c9f72b3765bb947f7fef5848eb  p4.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN37_GLOBAL__N__ac81e96c_5_p4_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN37_GLOBAL__N__ac81e96c_5_p4_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 137 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 79.166 ms
+LDL
+0
+STL
+0
+BUILD p5
+53e82bed03bea46d18d6bab4877eb9f2ddf58b97482c70f8e4fdec7ca6861835  p5.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN37_GLOBAL__N__143d8e09_5_p5_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN37_GLOBAL__N__143d8e09_5_p5_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 137 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 78.844 ms
+LDL
+0
+STL
+0
+BUILD p6
+7f2999ba86f4934dc42539eeb2b91bd6e52e93cb2a05630cc990a31e50a0aab8  p6.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN37_GLOBAL__N__068821e7_5_p6_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN37_GLOBAL__N__068821e7_5_p6_cu_8c93cde87gemm_v9EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 137 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 78.631 ms
+LDL
+0
+STL
+0
+BUILD CUTLASS 4.8.0
+SMOKE p4
+GPU NVIDIA B300 SXM6 AC, SM 10.3, CUTLASS 4.8.0
+RESULT 17.762880325 11.971199512 0
+SMOKE p2
+GPU NVIDIA B300 SXM6 AC, SM 10.3, CUTLASS 4.8.0
+RESULT 23.375999928 11.976319551 0
+SMOKE p3
+GPU NVIDIA B300 SXM6 AC, SM 10.3, CUTLASS 4.8.0
+RESULT 23.190720081 11.976319551 0
+SMOKE p5
+GPU NVIDIA B300 SXM6 AC, SM 10.3, CUTLASS 4.8.0
+RESULT 18.644800186 11.977280378 0
+SMOKE p6
+GPU NVIDIA B300 SXM6 AC, SM 10.3, CUTLASS 4.8.0
+RESULT 19.594559669 11.975359917 0

@@ -1,0 +1,19 @@
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+gemm_v12.cu: OK
+bench_v12.cu: OK
+trace/trace.cu: OK
+trace/events.cuh: OK
+gemm_v12.cu(151): warning #177-D: function "<unnamed>::warp_sync" was declared but never referenced
+      __attribute__((device)) __inline__ __attribute__((always_inline)) void warp_sync(){
+                                                                             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN44_GLOBAL__N__2e566272_11_gemm_v12_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_' for 'sm_103a'
+ptxas info    : Function properties for _ZN44_GLOBAL__N__2e566272_11_gemm_v12_cu_8c93cde88gemm_v10EPK6__halfS2_PS0_jjj14CUtensorMap_stS4_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 2 barriers, 1024 bytes smem
+ptxas info    : Compile time = 64.528 ms
+BUILD_OK
+TRACE_OK
